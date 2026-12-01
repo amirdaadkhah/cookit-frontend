@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { IonicModule } from '@ionic/angular';
 import { HEADER_BUTTONS } from '../enum and interfaces/HeaderButtons';
 import { isActive, Router } from '@angular/router';
+import { ScrollService } from '../services/scroll.service';
 
 @Component({
   selector: 'app-header-desktop',
@@ -17,6 +18,7 @@ import { isActive, Router } from '@angular/router';
 export class HeaderDesktopComponent {
   logo: string = '../../assets/logos/logo_1.png';
   buttons = HEADER_BUTTONS;
+readonly isScrolled = this.scrollService.isScrolled;
 
   // to manage routing navigation of header buttons
   private readonly isHomePage = isActive('/home', this.router, {
@@ -28,6 +30,7 @@ export class HeaderDesktopComponent {
 
   constructor(
     private router: Router,
+    private scrollService: ScrollService
     // private localStorageService: LocalStorageService,
   ) {
     // this.loadActiveIndex(); // Load from storage when component initializes

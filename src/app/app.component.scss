@@ -11,9 +11,11 @@
   // desktop view
   .desktopView {
     display: flex;
-    background: $header-background;
-    backdrop-filter: blur(10px); // Blur effect
-    -webkit-backdrop-filter: blur(10px); // For Safari
+    background: transparent;
+    // backdrop-filter: blur(10px); // Blur effect
+    // -webkit-backdrop-filter: blur(10px); // For Safari
+    justify-content: center;
+    padding: 10px 3vw;
   }
 
   .mobileView {

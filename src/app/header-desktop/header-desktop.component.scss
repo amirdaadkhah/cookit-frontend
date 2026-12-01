@@ -5,6 +5,18 @@
   width: 100vw;
   justify-content: space-between;
   align-items: center;
+  border-radius: 16px;
+  border: 2px solid $CARD-BORDER;
+  text-align: center;
+  background: rgba(252, 249, 244, 0.3);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+
+    &.scrolled {
+    background: rgba(252, 249, 244);
+    // backdrop-filter: blur(20px);
+    box-shadow: 0 4px 20px rgba(20, 45, 30, 0.06);
+  }
 
   .logo {
     object-fit: contain;
