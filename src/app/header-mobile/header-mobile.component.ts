@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { IonicModule } from '@ionic/angular';
-import { Router } from '@angular/router';
+import { isActive, Router } from '@angular/router';
+import { HEADER_BUTTONS } from '../enum and interfaces/HeaderButtons';
 
 @Component({
   selector: 'app-header-mobile',
@@ -14,16 +15,52 @@ import { Router } from '@angular/router';
   ]
 })
 export class HeaderMobileComponent {
-  logo: string = '../../assets/logos/logo_1.png';
+  logo: string = 'assets/logos/logo_1.png';
+  isMenuOpen = false;
+  buttons = HEADER_BUTTONS;
+  // to manage routing navigation of header buttons
+  private readonly isHomePage = isActive('/home', this.router, {
+  paths: 'exact',
+  queryParams: 'ignored',
+  fragment: 'ignored',
+  matrixParams: 'ignored'
+});
 
-  constructor(
-    private router: Router,
-  ) { }
+  constructor(private router: Router) {}
 
-  openMenu(): void { }
+  toggleMenu(): void {
+    this.isMenuOpen = !this.isMenuOpen;
+  }
 
-  homeClicked(): void {
-    this.router.navigate(['/home']);
+  closeMenu(): void {
+    this.isMenuOpen = false;
+  }
+
+  async onMobileNavClicked(
+    route: string,
+    sectionId?: string
+  ): Promise<void> {
+    this.closeMenu();
+    if (!sectionId) {
+      await this.router.navigate([route]);
+      return;
+    }
+
+    if (this.isHomePage()) {
+      document.getElementById(sectionId)?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    } else {
+      await this.router.navigate(['/home'], {
+        fragment: sectionId
+      });
+    }
+  }
+
+  async onGetAppClicked(): Promise<void> {
+    this.closeMenu();
+    await this.router.navigate(['/login']);
   }
 
   login() {

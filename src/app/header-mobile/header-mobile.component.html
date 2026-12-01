@@ -1,19 +1,49 @@
 <div class="header-container">
   <!-- Left -->
   <ion-buttons class="actions">
-    <ion-button class="icon" (click)="openMenu()"><ion-icon slot="icon-only" name="menu"></ion-icon>
-    </ion-button>
-    <ion-button fill="clear" class="icon" (click)="homeClicked()">
+    <button type="button" class="button" [class.active]="isMenuOpen" [attr.aria-expanded]="isMenuOpen"
+      [attr.aria-label]="isMenuOpen ? 'Close menu' : 'Open menu'" aria-controls="mobile-navigation"
+      (click)="toggleMenu()">
+      <ion-icon slot="icon-only" [name]="isMenuOpen ? 'close-outline' : 'menu-outline'"></ion-icon>
+    </button>
+
+    <button class="button" (click)="onMobileNavClicked('/home', 'header')">
       <ion-icon name="home" slot="icon-only"></ion-icon>
-    </ion-button>
+    </button>
   </ion-buttons>
 
+<!-- Floating mobile navigation -->
+  @if (isMenuOpen) {
+    <div class="mobile-menu"
+      id="mobile-navigation"
+      aria-label="Mobile navigation">
+
+      <div class="menu-items">
+        @for (button of buttons; track button.key) {
+          <button
+            type="button"
+            class="menu-item"
+            (click)="onMobileNavClicked(button.route, button.sectionId)">
+            <span>{{ button.key }}</span>
+            <ion-icon name="arrow-forward-outline"></ion-icon>
+          </button>
+        }
+      </div>
+      <button
+        type="button"
+        class="get-app-button"
+        (click)="onGetAppClicked()">
+        <span>Get the app</span>
+        <ion-icon name="arrow-forward-outline"></ion-icon>
+      </button>
+    </div>
+  }
+
   <!-- Center -->
-  <ion-img class="logo" [src]="logo" alt="MIXIWA logo">
-  </ion-img>
+  <img class="logo" [src]="logo" alt="MIXIWA logo" />
 
   <!-- Right -->
-  <ion-button class="icon" fill="clear" (click)="login()">
+  <button class="button" fill="clear" (click)="login()">
     <ion-icon slot="icon-only" name="person"></ion-icon>
-  </ion-button>
+  </button>
 </div>

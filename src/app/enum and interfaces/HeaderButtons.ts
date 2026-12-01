@@ -3,6 +3,7 @@ export interface HeaderButton {
   route: string;
   icon: string;
   dropDown: boolean;
+  sectionId?: string;
   dropDownItems?: {
     label: string;
     route: string;
@@ -10,9 +11,12 @@ export interface HeaderButton {
 }
 
 export const HEADER_BUTTONS: HeaderButton[] = [
-  { icon: 'home', key: 'HOME', route: '/home', dropDown: false },
-  { icon: 'bag', key: 'ABOUT US', route: '/about-us', dropDown: false },
+  { icon: 'home', key: 'HOME', route: '/home', sectionId: 'header', dropDown: false },
+  { icon: 'bag', key: 'How it works', route: '', sectionId: 'howItWorks', dropDown: false },
+  { icon: '', key: 'Pricing', route: '', sectionId: 'pricing', dropDown: false },
   { icon: '', key: 'Recipes', route: '/recipes', dropDown: false },
+  { icon: '', key: 'Smart Swap', route: '/', dropDown: false },
+
   // { icon: '', key: 'Shop', route: '/shop', dropDown: false },
 
 

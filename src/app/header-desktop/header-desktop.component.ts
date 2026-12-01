@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { IonicModule } from '@ionic/angular';
 import { HEADER_BUTTONS } from '../enum and interfaces/HeaderButtons';
-import { Router } from '@angular/router';
+import { isActive, Router } from '@angular/router';
 
 @Component({
   selector: 'app-header-desktop',
@@ -17,6 +17,14 @@ import { Router } from '@angular/router';
 export class HeaderDesktopComponent {
   logo: string = '../../assets/logos/logo_1.png';
   buttons = HEADER_BUTTONS;
+
+  // to manage routing navigation of header buttons
+  private readonly isHomePage = isActive('/home', this.router, {
+    paths: 'exact',
+    queryParams: 'ignored',
+    fragment: 'ignored',
+    matrixParams: 'ignored'
+  });
 
   constructor(
     private router: Router,
@@ -37,8 +45,22 @@ export class HeaderDesktopComponent {
     return 1;
   }
 
-  navButtonClicked(route: string, index: number): void {
-    this.router.navigate([route]);
+  async navButtonClicked(route: string, sectionId: string | undefined): Promise<void> {
+    if (!sectionId) {
+      await this.router.navigate([route]);
+      return;
+    }
+
+    if (this.isHomePage()) {
+      document.getElementById(sectionId)?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    } else {
+      await this.router.navigate(['/home'], {
+        fragment: sectionId
+      });
+    }
   }
 
   openInstagram(): void {

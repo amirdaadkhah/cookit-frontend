@@ -5,7 +5,7 @@
   </div>
   <div class="nav">
     <ion-button *ngFor="let button of buttons; let i = index" fill="clear" class="button"
-      (click)="navButtonClicked(button.route, i)">
+      (click)="navButtonClicked(button.route, button.sectionId)">
       {{ button.key }}
       <ion-icon *ngIf="button.dropDown" class="dropDown-icon" name="caret-down-outline"></ion-icon>
     </ion-button>

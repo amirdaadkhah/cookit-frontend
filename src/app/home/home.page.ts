@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-home',
@@ -8,6 +9,21 @@ import { Component } from '@angular/core';
 })
 export class HomePage {
 
-  constructor() {}
+  constructor(private route: ActivatedRoute) { }
+
+  ionViewDidEnter(): void {
+    const sectionId = this.route.snapshot.fragment;
+
+    if (sectionId) {
+      this.scrollToSection(sectionId);
+    }
+  }
+
+  private scrollToSection(sectionId: string): void {
+    document.getElementById(sectionId)?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+  }
 
 }

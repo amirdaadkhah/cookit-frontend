@@ -1,34 +1,182 @@
 @use '../../theme/variables' as *;
 
 $header-button-size: 48px;
+$transition: 0.2s ease;
+
+:host {
+  display: block;
+  position: relative;
+  z-index: 9999;
+  overflow: visible;
+}
 
 .header-container {
   display: flex;
+  position: relative;
   align-items: center;
-  width: 100vw;
-  background-color: $header-background;
+  justify-content: space-between;
+  width: 100%;
+  background: $header-background;
   padding: 0 8px;
+  box-sizing: border-box;
+  overflow: visible;
 
   .logo {
-    flex: 1; // takes remaaining space
-    height: 52px;
-    object-fit: contain;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140px;
+    height: auto;
   }
 
   .actions {
+    display: flex;
     font-size: 26px;
   }
 
-  .icon {
-    color: white;
+  .button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: $header-button-size;
+    height: $header-button-size;
+    flex-shrink: 0;
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    color: $HEADER-BUTTON-COLOR;
     font-size: 24px;
+
+    &.active {
+      background: rgba(255, 255, 255, 0.15);
+    border: 1px solid $CARD-BORDER;
+
+    }
+  }
+
+  // Floating mobile menu
+  .mobile-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    inset-inline: 14px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    box-sizing: border-box;
+    background: rgba(252, 249, 244, 0.97);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(30, 45, 30, 0.08);
+    border-radius: 26px;
+    box-shadow: 0 15px 40px rgba(20, 45, 30, 0.12);
+    max-height: calc(100dvh - 100px);
+    overflow-y: auto;
+    animation: menu-enter 0.25s ease-out both;
+    transform-origin: top center;
+  }
+
+  // Navigation items
+  .menu-items {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .menu-item,
+  .get-app-button {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 48px;
+    padding: 14px 16px;
+    border: none;
+    font-family: inherit;
+    font-size: 1rem;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease;
+
+    ion-icon {
+      flex-shrink: 0;
+      font-size: 1rem;
+      transition: transform 0.2s ease;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $COLOR-GREEN;
+      outline-offset: 3px;
+    }
+  }
+
+  .menu-item {
+    justify-content: space-between;
+    background: transparent;
+    border-radius: 12px;
+    color: $COLOR-CHAROCOAL;
+    font-weight: 500;
+    text-align: start;
+
+    ion-icon {
+      color: #a4a99c;
+    }
+
+    &:hover,
+    &:active {
+      background: rgba(160, 190, 100, 0.12);
+
+      ion-icon {
+        color: $COLOR-GREEN;
+        transform: translateX(4px);
+      }
+    }
+  }
+
+  // Get the app button
+  .get-app-button {
+    justify-content: center;
+    gap: 12px;
+    min-height: 52px;
+    background: $COLOR-CHAROCOAL;
+    border-radius: 18px;
+    color: white;
+    font-weight: 600;
+
+    &:hover,
+    &:active {
+      background: $COLOR-OLIVE-GREEN;
+
+      ion-icon {
+        transform: translateX(4px);
+      }
+    }
   }
 }
 
-ion-button {
-  --ion-color-primary: white;
-  width: $header-button-size;
-  min-width: $header-button-size;
-  height: $header-button-size;
-  flex-shrink: 0;
+@keyframes menu-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+// Accessibility
+@media (prefers-reduced-motion: reduce) {
+  .header-container {
+    .mobile-menu {
+      animation: none;
+    }
+
+    .menu-item,
+    .get-app-button,
+    ion-icon {
+      transition: none;
+    }
+  }
 }
