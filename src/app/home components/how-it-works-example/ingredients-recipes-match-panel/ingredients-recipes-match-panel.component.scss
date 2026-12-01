@@ -17,7 +17,7 @@
     // mobile view
     display: flex;
     flex-direction: column;
-    padding: 0;
+    padding: 30px $HOME-PAGE-SIDE_PADDING_MOBILE;
   }
 
   button {

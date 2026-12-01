@@ -1,6 +1,5 @@
 @use '../../theme/variables.scss' as *;
 
-
 .container {
   display: flex;
   flex-direction: column;
@@ -12,7 +11,7 @@
   flex-direction: column;
   align-items: center;
   gap: 24px;
-  padding: clamp(30px, 5vw, 60px) 15px;
+  padding: clamp(30px, 5vw, 60px) 15px 0 15px;
   text-align: center;
 }
 
@@ -120,7 +119,6 @@
   justify-content: center;
   flex-wrap: wrap;
   gap: 20px;
-
   max-width: 1440px;
   margin: 25px auto 0;
   padding: 15px 0;
@@ -172,10 +170,11 @@
   }
 
   .pricing-cards {
-    margin-top: 10px;
+    margin: 5px $HOME-PAGE-SIDE_PADDING_MOBILE;
   }
 
   .pricing-footer {
     font-size: 0.8rem;
+    padding: 0 $HOME-PAGE-SIDE_PADDING_MOBILE 30px;
   }
 }
