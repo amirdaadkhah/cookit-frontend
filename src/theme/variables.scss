@@ -7,7 +7,6 @@ $MIN-WIDTH-RESPONSIVE: 769px;
 $MIN-WIDTH-RESPONSIVE-TABLET-SCREEN: 900px;
 $MIN-WIDTH-RESPONSIVE-BIG-SCREEN: 1200px;
 $BACKGROUND: #FCF9F4;
-// $GREEN: rgb(92, 184, 74);
 
 // COLOR PALETTE
 $COLOR-CREAM: #FCF9F4;
@@ -18,6 +17,7 @@ $COLOR-SAGE: #D9E4D1;
 $COLOR-BEIGE: #F3E6D7;
 $COLOR-TEXT: rgb(81, 86, 97);
 $COLOR-SUBTITLE-TEXT: rgb(81, 86, 97);
+$COLOR-GREEN: rgb(45, 114, 77);
 
 
 // Home Page
@@ -27,9 +27,16 @@ $HOME-PAGE-TITLE-COLOR: rgb(75, 75, 74);
 
 // CARD - Home Page
 $CARD-HOME-PAGE-BACKGROUND-COLOR: WHITE;
-$CARD-HOME-PAGE-BORDER: rgba(202, 202, 200, 0.547);
-$CARD-HOME-PAGE-ICON-COLOR: rgba(51, 51, 50, 0.642);
+$CARD-HOME-PAGE-ICON-BG-COLOR-01: #123426;
+$CARD-HOME-PAGE-ICON-BG-COLOR-02: #1d4835;
+$CARD-HOME-PAGE-ICON-COLOR: #d3f650;
 $CARD-HOME-PAGE-TITLE-COLOR: rgb(75, 75, 74);
+$CARD-SURFACE: #fdfcf9;
+$CARD-BORDER: #e7e6df;
+$CARD-GREEN: #245c43;
+$CARD-LIME: #d3f650;
+$CARD-TEXT-PRIMARY: #18251e;
+$CARD-TEXT-SECONDARY: #858780;
 
 // footer
 $FOOTER-BG: rgb(39,39,39);
@@ -46,11 +53,13 @@ $ING-SELECTOR-COUNTER-COLOR: #198754;
 $ING-TIP-BACKGROUND-COLOR: #fbd606;
 
 // header buttons - slider 
-$header-background: rgba(100, 140, 160, 0.3); //rgba(197, 195, 195, 0.691);
+// $header-background: rgba(100, 140, 160, 0.3); //rgba(197, 195, 195, 0.691);
+$header-background: rgba(245, 244, 239); //rgba(197, 195, 195, 0.691);
+
 $header-desktop-height: 80px;
 $header-mobile-height: 64px;
-$header-button-color: rgb(255, 255, 255);
-$header-button-hover-color: rgb(247, 188, 47);
+$HEADER-BUTTON-COLOR: rgb(61, 62, 64);
+$HEADER-BUTTON-HOVER-COLOR: #E76F36;
 
 // GENERATED/SEARCHED RECIPE - CARD & DETAILS 
 $CARD-BACKGROUND: white; //rgba(197, 195, 195, 0.691);

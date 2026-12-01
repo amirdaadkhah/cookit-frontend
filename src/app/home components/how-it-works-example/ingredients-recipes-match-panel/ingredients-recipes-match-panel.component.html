@@ -1,0 +1,96 @@
+<div class="match-panel">
+  <!-- Ingredients panel -->
+  <div class="ingredients-panel">
+    <div class="panel-header">
+      <div>
+        <h2>What's in your fridge?</h2>
+        <p>{{ selectedIngredients.length }} ingredients selected</p>
+      </div>
+      <button class="clear-btn" (click)="clearIngredients()">
+        <ion-icon name="close-outline"></ion-icon>
+        Clear
+      </button>
+    </div>
+    <!-- Ingredient chips -->
+    <div class="ingredients-list">
+      @for (ingredient of ingredients; track ingredient.name) {
+      <button class="ingredient-chip" [class.selected]="selectedIngredients.includes(ingredient.name)"
+        (click)="toggleIngredient(ingredient.name)">
+        <ion-icon [name]="ingredient.icon"></ion-icon>
+        <span>{{ ingredient.name }}</span>
+        @if (selectedIngredients.includes(ingredient.name)) {
+        <ion-icon class="check-icon" name="checkmark-circle">
+        </ion-icon>
+        }
+      </button>
+      }
+    </div>
+    <!-- Information box -->
+    <div class="leftover-info">
+      <strong>Leftovers included.</strong>
+      MIXIWA tracks what's about to expire and puts it first —
+      last night's rice is tomorrow's arancini.
+    </div>
+  </div>
+
+  <!-- Recipe results -->
+  <div class="matches-panel">
+    <div class="matches-header">
+      <span>{{ matchedRecipes.length }} live matches</span>
+      <span class="live-indicator"></span>
+    </div>
+
+    <div class="recipe-list">
+      @for (recipe of matchedRecipes; track recipe.title) {
+      <div class="recipe-card">
+        <!-- Colored recipe cover -->
+        <div class="recipe-cover" [class.high-match]="recipe.match >= 70"
+          [class.medium-match]="recipe.match >= 40 && recipe.match < 70" [class.low-match]="recipe.match < 40">
+          <span class="match-badge">
+            {{ recipe.match }}% match
+          </span>
+          <ion-icon class="recipe-cover-icon" name="restaurant-outline">
+          </ion-icon>
+        </div>
+
+        <!-- Recipe content -->
+        <div class="recipe-content">
+          <div class="recipe-header">
+            <h3>{{ recipe.title }}</h3>
+            <div class="recipe-tags">
+              @for (tag of recipe.tags; track tag) {
+              <span class="recipe-tag">{{ tag }}</span>
+              }
+            </div>
+          </div>
+
+          <!-- Nutrition information -->
+          <div class="recipe-meta">
+            <span><ion-icon name="time-outline"></ion-icon>{{ recipe.time }} min</span>
+            <span><ion-icon class="calorie-icon" name="flame-outline"></ion-icon>{{ recipe.calories }} kcal</span>
+            <span><ion-icon name="nutrition-outline"></ion-icon>{{ recipe.protein }}g protein</span>
+          </div>
+
+          <!-- Matched and missing ingredients -->
+          <div class="recipe-ingredients">
+            @for (ingredient of recipe.matched; track ingredient) {
+            <span class="matched-ingredient">{{ ingredient }}</span>
+            }
+
+            @for (ingredient of recipe.missing; track ingredient) {
+            <span class="missing-ingredient">{{ ingredient }} · missing</span>
+            }
+          </div>
+        </div>
+      </div>
+      }
+
+      @empty {
+      <div class="empty-state">
+        <ion-icon name="restaurant-outline"></ion-icon>
+        <p>Select ingredients to discover recipes.</p>
+      </div>
+      }
+    </div>
+  </div>
+</div>

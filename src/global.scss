@@ -41,7 +41,7 @@
 @import '@fontsource-variable/vazirmatn/index.css';
 
 :root {
-  --ion-font-family: 'Vazirmatn Variable', sans-serif;
+  --ion-font-family: Georgia, serif;
 }
 
 html,
@@ -50,5 +50,5 @@ button,
 input,
 textarea,
 select {
-  font-family: 'Vazirmatn Variable', sans-serif;
+  font-family: Georgia, serif;
 }

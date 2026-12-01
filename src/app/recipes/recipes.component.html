@@ -1,0 +1,92 @@
+<div class="recipes-page">
+  <header class="header">
+    <span class="eyebrow">DISCOVER &amp; COOK</span>
+    <h1>Explore Recipes</h1>
+    <p>Find something delicious to cook today.</p>
+
+    <!-- <form class="search-box"
+      (submit)="$event.preventDefault(); applyFilters({ title: search.value.trim() || undefined })">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m16 16 4 4" />
+      </svg>
+      <input #search type="search" placeholder="Search for a recipe..." aria-label="Search recipes"
+        [value]="filters.title || ''" />
+      <button type="submit">Search</button>
+    </form> -->
+
+    <div class="filter-group" aria-label="Recipe categories">
+      @for (category of categories; track category) {
+      <button type="button" class="filter-button" [class.active]="filters.category === category"
+        [attr.aria-pressed]="filters.category === category"
+        (click)="applyFilters({ category: filters.category === category ? undefined : category })">{{ category
+        }}</button>
+      }
+    </div>
+    <div class="filter-group secondary-filters">
+      <button type="button" class="filter-button" [class.active]="filters.maxCalories === 500"
+        [attr.aria-pressed]="filters.maxCalories === 500"
+        (click)="applyFilters({ maxCalories: filters.maxCalories === 500 ? undefined : 500 })">Low Calories <small>≤ 500
+          kcal</small></button>
+      <button type="button" class="filter-button" [class.active]="filters.minProtein === 30"
+        [attr.aria-pressed]="filters.minProtein === 30"
+        (click)="applyFilters({ minProtein: filters.minProtein === 30 ? undefined : 30 })">High Protein <small>≥ 30
+          g</small></button>
+      <button type="button" class="reset-button" (click)="resetFilters()">Clear all filters</button>
+    </div>
+  </header>
+
+  <div class="results-header">
+    <h2>{{ filters.category || 'All Recipes' }}</h2>
+    @if (!isLoading && !errorMessage) { <span>{{ recipes.length }} recipes found</span> }
+  </div>
+
+  @if (isLoading) {
+  <div class="recipe-grid" role="status" aria-label="Loading recipes">
+    @for (item of [1, 2, 3, 4, 5, 6]; track item) {
+    <div class="recipe-card skeleton">
+      <div class="skeleton-image"></div>
+      <div class="card-body">
+        <div class="skeleton-line short"></div>
+        <div class="skeleton-line"></div>
+      </div>
+    </div>
+    }
+  </div>
+  } @else if (errorMessage) {
+  <div class="empty-state" role="alert">
+    <h3>Something went wrong</h3>
+    <p>{{ errorMessage }}</p><button class="action-button" (click)="loadRecipes()">Try again</button>
+  </div>
+  } @else {
+  <div class="recipe-grid">
+    @for (recipe of recipes; track $any(recipe).id ?? $any(recipe).recipe_id ?? $index) {
+    <article class="recipe-card">
+      <a class="card-image" [href]="recipeUrl(recipe)" [attr.aria-label]="'View ' + recipe.title">
+        <img [src]="placeholderImage" [alt]="recipe.title" loading="lazy" />
+        @if (recipe.category) { <span class="category-badge">{{ recipe.category }}</span> }
+      </a>
+      <div class="card-body">
+        <h3><a [href]="recipeUrl(recipe)">{{ recipe.title }}</a></h3>
+        <div class="nutrition">
+          @if ($any(recipe).calories != null) {
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M12 22c4 0 7-3 7-7 0-5-5-9-5-9s1 5-2 6c-3-3-3-7-3-7S5 10 5 15c0 4 3 7 7 7Z" />
+            </svg>{{ $any(recipe).calories }} kcal</span>
+          }
+          @if ($any(recipe).protein != null) { <span><span class="protein-dot"></span>{{ $any(recipe).protein }} g
+            protein</span> }
+        </div>
+        <a class="view-recipe" [href]="recipeUrl(recipe)">View recipe <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    } @empty {
+    <div class="empty-state">
+      <h3>No recipes found</h3>
+      <p>Try a different search or remove some filters.</p><button class="action-button" (click)="resetFilters()">Show
+        all recipes</button>
+    </div>
+    }
+  </div>
+  }
+</div>

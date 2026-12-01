@@ -1,5 +1,12 @@
 <div class="card">
-  <ion-icon class="icon" [name]="icon"></ion-icon>
-  <div class="title">{{ title }}</div>
-  <div class="description">{{ description }}</div>
+  <div class="header">
+    <div class="icon">
+      <ion-icon [name]="icon"></ion-icon>
+    </div>
+    <span class="step-number">{{ index }}</span>
+  </div>
+  <div class="content">
+    <div class="title">{{ title }}</div>
+    <div class="description">{{ description }}</div>
+  </div>
 </div>

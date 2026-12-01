@@ -1,5 +1,6 @@
-export type RecipeCategory = 'dessert' | 'breakfast' | 'snack' | 'food' | 'drink' | 'salad' | 'dressing' | 'sauce' | 'soup';
+import { RecipeSearchResult } from "../generated-recipes/model/generated-recipe.model";
 
+export type RecipeCategory = 'dessert' | 'breakfast' | 'snack' | 'food' | 'drink' | 'salad' | 'dressing' | 'sauce' | 'soup';
 
 export interface RecipeIngredient {
   ingredientId: number | null;
@@ -57,3 +58,20 @@ export type ValidationResult = {
   message: string;
   color: 'warning' | 'danger' | 'success';
 };
+
+export interface RecipeFilter {
+  category?: string;
+  title?: string;
+  maxCalories?: number;
+  minProtein?: number;
+  page?: number;
+  limit?: number;
+}
+
+export interface RecipeResponse {
+  recipes: RecipeSearchResult[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}

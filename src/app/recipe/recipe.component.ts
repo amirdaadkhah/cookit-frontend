@@ -47,7 +47,7 @@ export class RecipeComponent {
       const id = params.get('id');
       this.loadRecipe(id);
       this.setRandomRecipes(id);
-      this.coverImage = this.recipeImageService.getImage(id);
+      this.coverImage = this.recipeImageService.getImage(id, this.recipeToShow()?.media.youtube ?? null);
 
       if (this.recipeToShow()?.media.youtube) {
         this.youtube_src = this.sanitizer.bypassSecurityTrustResourceUrl(

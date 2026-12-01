@@ -12,6 +12,9 @@ export interface HeaderButton {
 export const HEADER_BUTTONS: HeaderButton[] = [
   { icon: 'home', key: 'HOME', route: '/home', dropDown: false },
   { icon: 'bag', key: 'ABOUT US', route: '/about-us', dropDown: false },
+  { icon: '', key: 'Recipes', route: '/recipes', dropDown: false },
+  // { icon: '', key: 'Shop', route: '/shop', dropDown: false },
+
 
   // { 
   //   icon: 'information-circle', 

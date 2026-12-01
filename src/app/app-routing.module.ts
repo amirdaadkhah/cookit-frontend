@@ -8,6 +8,7 @@ import { TagsResolver } from './resolver/TagResolver';
 import { GeneratedRecipesComponent } from './generated-recipes/generated-recipes.component';
 import { RecipeComponent } from './recipe/recipe.component';
 import { AboutUsComponent } from './about-us/about-us.component';
+import { RecipesComponent } from './recipes/recipes.component';
 
 const routes: Routes = [
   {
@@ -26,6 +27,8 @@ const routes: Routes = [
   { path: 'your-recipes', component: GeneratedRecipesComponent },
   { path: 'recipe/:id', component: RecipeComponent },
   { path: 'about-us', component: AboutUsComponent },
+  { path: 'recipes', component: RecipesComponent },
+
 ];
 
 @NgModule({

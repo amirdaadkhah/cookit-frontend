@@ -46,7 +46,7 @@ export class RecipeDetailComponent {
   }
 
   getImage(): string {
-    return this.recipeImageService.getImage(this.recipeId);
+    return this.recipeImageService.getImage(this.recipeId, this.recipe.media.youtube);
   }
 
   onImageError(event: Event): void {

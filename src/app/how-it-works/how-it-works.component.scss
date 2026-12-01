@@ -4,7 +4,7 @@
   display: flex;
   flex-direction: row;
   width: 100vw;
-  padding: 10px calc($HOME-PAGE-SIDE_PADDING / 2);
+  padding: 10px calc($HOME-PAGE-SIDE_PADDING / 4);
   justify-content: space-between;
   border: 1px solid rgba(0, 0, 0, 0.03);
   background:
@@ -23,7 +23,7 @@
   .slogan-start {
     display: flex;
     flex-direction: column;
-    width: 30%;
+    width: 50%;
     padding-top: 10px;
 
     @media (max-width: $MAX-WIDTH-RESPONSIVE) {
@@ -142,7 +142,7 @@
 
       .title {
         color: #252936;
-        font-size: 1.2rem;
+        font-size: 1rem;
         font-weight: 700;
         white-space: nowrap;
 
@@ -169,7 +169,7 @@
 
     .next-icon {
       display: flex;
-      width: 64px;
+      width: 12px;
       height: 100%;
       align-items: center;
       justify-content: center;
@@ -190,7 +190,7 @@
 
   .slogan-happy-food-container {
     display: flex;
-    width: 20%;
+    width: 15%;
     height: stretch;
     background: transparent;
     justify-content: center;

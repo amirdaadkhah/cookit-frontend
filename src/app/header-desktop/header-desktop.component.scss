@@ -3,11 +3,10 @@
 .container {
   display: flex;
   width: 100vw;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
 
   .logo {
-    flex: 1;
     object-fit: contain;
     padding: 0 0 0 10px;
     height: $header-desktop-height;
@@ -16,8 +15,9 @@
 
   .nav {
     display: flex;
+    flex: 1;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: flex-start;
 
     .button {
       display: flex;
@@ -27,7 +27,7 @@
       font-size: 15px;
       font-weight: bold;
       cursor: pointer;
-      color: $header-button-color;
+      color: $HEADER-BUTTON-COLOR;
       transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
 
       .dropDown-icon {
@@ -37,7 +37,7 @@
       }
 
       &:hover {
-        color: #000;
+        color: $HEADER-BUTTON-HOVER-COLOR;
       }
     }
   }
@@ -48,7 +48,7 @@
     gap: 1px;
 
     .icon-btn {
-      color: $header-button-color;
+      color: $HEADER-BUTTON-COLOR;
       --padding-start: 0.5em;
       --padding-end: 0.5em;
 

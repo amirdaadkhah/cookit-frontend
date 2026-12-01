@@ -1,25 +1,71 @@
 @use '../../../theme/variables.scss' as *;
 
 .container {
-  padding-inline-start: $HOME-PAGE-SIDE_PADDING;
-  padding-inline-end: $HOME-PAGE-SIDE_PADDING;
+  padding: 30px $HOME-PAGE-SIDE_PADDING;
   background: $BACKGROUND;
-  padding-bottom: 30px;
+
+  @media (max-width: $MAX-WIDTH-RESPONSIVE) {
+    // mobile view
+    padding: 30px $HOME-PAGE-SIDE_PADDING_MOBILE;
+  }
+
+  .blob-title {
+    display: flex;
+    padding: 5px 10px;
+    background: white;
+    border-radius: 26px;
+    color: $HOME-PAGE-TITLE-COLOR;
+    border: 1px solid $CARD-BORDER;
+    font-size: 0.9rem;
+    font-weight: 500;
+    max-width: 150px;
+    justify-content: center;
+    align-items: center;
+
+    ion-icon {
+      padding-inline-end: 3px;
+    }
+
+    @media (max-width: $MAX-WIDTH-RESPONSIVE) {
+      // mobile view
+      padding: 10px;
+    }
+  }
 
   .title {
-    padding: 40px 0 20px 0;
+    padding: 10px 10px 5px;
     background: transparent;
-    color: $HOME-PAGE-TITLE-COLOR;
-    text-align: center;
-    flex-direction: column;
+    color: $COLOR-CHAROCOAL;
+    text-align: start;
     font-size: 2.2rem;
     font-weight: 600;
     line-height: 1.65;
 
-    @media (max-width: $MAX-WIDTH-RESPONSIVE) { // mobile view
+    .fridge {
+      color: $COLOR-GREEN;
+      font-style: italic;
+    }
+
+    .fork {
+      color: $COLOR-TERRACOTTA;
+      font-style: italic;
+    }
+
+    @media (max-width: $MAX-WIDTH-RESPONSIVE) {
+      // mobile view
       font-size: 1.4rem;
       padding: 20px 0 10px 0;
     }
+  }
+
+  .description {
+    padding: 0 10px 10px 15px;
+    background: transparent;
+    color: $COLOR-SUBTITLE-TEXT;
+    text-align: start;
+    font-size: 1.1rem;
+    font-weight: 400;
+    line-height: 1.65;
   }
 
   .demo-button {
@@ -37,7 +83,8 @@
       font-size: 1rem;
       transition: transform 0.3s ease;
 
-      @media (max-width: $MAX-WIDTH-RESPONSIVE) { // mobile view
+      @media (max-width: $MAX-WIDTH-RESPONSIVE) {
+        // mobile view
         width: 100%;
       }
     }

@@ -1,8 +1,8 @@
 import { environment } from '@/environments/environment.prod';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { catchError, firstValueFrom, Observable, shareReplay, throwError } from 'rxjs';
-import { RecipePayload } from '../models/recipe.model';
+import { RecipeFilter, RecipePayload } from '../models/recipe.model';
 import { ApiService } from './api.service';
 import { RecipeSearchResult } from '../generated-recipes/model/generated-recipe.model';
 
@@ -78,5 +78,21 @@ export class RecipeService {
 
     this.cache.set(id, request$);
     return request$;
+  }
+
+  getAllRecipes(filters: RecipeFilter = {}) {
+    let params = new HttpParams();
+
+    Object.entries(filters).forEach(([key, value]) => {
+      if (
+        value !== undefined &&
+        value !== null &&
+        value !== ''
+      ) {
+        params = params.set(key, String(value));
+      }
+    });
+
+    return this.apiService.getAllRecipes(params);
   }
 }

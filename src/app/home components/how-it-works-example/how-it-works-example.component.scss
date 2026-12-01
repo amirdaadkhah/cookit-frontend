@@ -1,0 +1,76 @@
+@use '../../../theme/variables.scss' as *;
+
+.container {
+  display: flex;
+  flex-direction: column;
+  background: $BACKGROUND;
+  padding: 55px 10px 15px;
+  align-items: center;
+
+  .blob-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: fit-content;
+    padding: 5px 20px;
+    background: white;
+    border: 1px solid $CARD-BORDER;
+    border-radius: 26px;
+    color: $HOME-PAGE-TITLE-COLOR;
+    font-size: 0.9rem;
+    font-weight: 500;
+    max-width: 200px;
+
+    ion-icon {
+      flex-shrink: 0;
+      font-size: 1rem;
+      padding-inline-end: 3px;
+    }
+
+    @media (max-width: $MAX-WIDTH-RESPONSIVE) {
+      // mobile view
+      padding: 15px;
+    }
+  }
+
+  .title,
+  .title2 {
+    padding-inline-start: 10px;
+    font-size: 2.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: start;
+
+    @media (max-width: $MAX-WIDTH-RESPONSIVE) {
+      // mobile view
+      font-size: 1.7rem;
+      padding: 0;
+    }
+  }
+
+  .title {
+    padding-top: 20px;
+    color: $COLOR-CHAROCOAL;
+  }
+
+  .title2 {
+    color: $COLOR-TERRACOTTA;
+    font-style: italic;
+
+    @media (max-width: $MAX-WIDTH-RESPONSIVE) {
+      // mobile view
+      font-size: 1.7rem;
+      padding-bottom: 10px;
+    }
+  }
+
+  .description {
+    padding: 0 10px 10px 15px;
+    background: transparent;
+    color: $COLOR-SUBTITLE-TEXT;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 400;
+    line-height: 1.65;
+  }
+}

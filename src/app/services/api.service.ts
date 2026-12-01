@@ -1,13 +1,13 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { environment } from '@/environments/environment.prod';
-import { RecipePayload } from '../models/recipe.model';
+import { RecipePayload, RecipeResponse } from '../models/recipe.model';
 
 @Injectable({ providedIn: 'root' })
 export class ApiService {
   private baseUrl = environment.apiURL;
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   getPosts() {
     return this.http.get(`${this.baseUrl}/posts`);
@@ -23,6 +23,12 @@ export class ApiService {
 
   getRecipeById(id: string) {
     return this.http.get<RecipePayload>(`${this.baseUrl}/recipe/${id}`);
+  }
+
+  getAllRecipes(params: HttpParams = new HttpParams()) {
+    return this.http.get<RecipeResponse>(`${this.baseUrl}/recipes`,
+      { params }
+    );
   }
 
   // createPost(data: any, token: string) {
