@@ -7,6 +7,7 @@ import { HomePageRoutingModule } from './home-routing.module';
 import { PresentHeaderComponent } from '../home components/present-header/present-header.component';
 import { AboutAlgorithmComponent } from '../home components/about-algorithm/about-algorithm.component';
 import { FooterComponent } from '../footer/footer.component';
+import { ReviewsComponent } from '../home components/reviews/reviews.component';
 
 
 @NgModule({
@@ -17,7 +18,8 @@ import { FooterComponent } from '../footer/footer.component';
     HomePageRoutingModule,
     PresentHeaderComponent,
     AboutAlgorithmComponent,
-    FooterComponent
+    FooterComponent,
+    ReviewsComponent
   ],
   declarations: [HomePage]
 })

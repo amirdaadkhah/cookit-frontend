@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { IonicModule } from '@ionic/angular';
 import { CardComponent } from './card/card.component';
 import { Router } from '@angular/router';
+import { HowItWorksExampleComponent } from '../how-it-works-example/how-it-works-example.component';
 
 @Component({
   selector: 'app-about-algorithm',
@@ -10,7 +11,8 @@ import { Router } from '@angular/router';
   standalone: true,
   imports: [
     IonicModule,
-    CardComponent
+    CardComponent,
+    HowItWorksExampleComponent
   ]
 })
 export class AboutAlgorithmComponent {

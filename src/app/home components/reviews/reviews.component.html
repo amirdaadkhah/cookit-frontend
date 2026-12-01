@@ -1,0 +1,24 @@
+<div class="container">
+  <header class="reviews-header">
+    <!-- <div class="rating-badge">
+      <ion-icon name="star"></ion-icon>
+      <span>4.9 from 38,000+ reviews</span>
+    </div> -->
+    <h2 class="title">
+      Loved by <em>kitchens</em>
+      <br>
+      everywhere.
+    </h2>
+    <p class="description">
+      Real cooks, real leftovers, real dinners.
+      Here’s what the table chatter sounds like.
+    </p>
+  </header>
+  <div class="reviews-grid">
+    @for (review of reviews; track review.id) {
+      <app-review-card
+        [review]="review">
+      </app-review-card>
+    }
+  </div>
+</div>

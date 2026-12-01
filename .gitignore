@@ -39,3 +39,7 @@ yarn-error.log*
 # assets
 src/assets/db
 src/assets/logos
+
+# imorting recipe from json function
+src/app/services/recipe-import.service.ts
+src/app/services/recipe-import.service.spec.ts
