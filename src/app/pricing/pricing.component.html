@@ -1,0 +1,44 @@
+<div class="container">
+  <header class="pricing-header">
+    <div class="pricing-badge">
+      <ion-icon name="checkmark-circle-outline"></ion-icon>
+      <span>Pricing</span>
+    </div>
+
+    <h2 class="title">
+      Less than a
+      <br>
+      <em>soggy cucumber</em>.
+    </h2>
+
+    <p class="description">
+      Start free, upgrade when the fridge starts paying for itself.
+    </p>
+
+    <div class="billing-switch">
+      <button type="button" [class.active]="billingPeriod === 'monthly'"
+        [attr.aria-pressed]="billingPeriod === 'monthly'" (click)="changeBilling('monthly')">
+        Monthly
+      </button>
+
+      <button type="button" [class.active]="billingPeriod === 'yearly'" [attr.aria-pressed]="billingPeriod === 'yearly'"
+        (click)="changeBilling('yearly')">
+        Yearly · save 25%
+      </button>
+    </div>
+  </header>
+
+  <div class="pricing-cards">
+    @for (plan of plans; track plan.id) {
+      <app-pricing-card
+        [plan]="plan"
+        [billingPeriod]="billingPeriod"
+        (selectPlan)="onSelectPlan($event)">
+      </app-pricing-card>
+    }
+  </div>
+    <p class="pricing-footer">
+    Free forever plan. Upgrade, downgrade, or cancel anytime
+    — no questions, no haunted subscriptions.
+  </p>
+</div>

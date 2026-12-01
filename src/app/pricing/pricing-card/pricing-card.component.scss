@@ -1,0 +1,268 @@
+@use '../../../theme/variables.scss' as *;
+
+:host {
+  display: flex;
+  min-width: 0;
+}
+
+.pricing-card {
+  --card-bg: #faf9f6;
+  --card-text: #17251c;
+  --card-muted: #85877c;
+  --card-feature: #676d63;
+  --check-bg: #edf5cf;
+  --check-color: #405d30;
+  --button-bg: #17251c;
+  --button-color: #ffffff;
+  --price-color: #17251c;
+
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+
+  width: 100%;
+  min-height: 460px;
+  padding: clamp(24px, 3vw, 34px);
+  box-sizing: border-box;
+
+  background: var(--card-bg);
+  border: 1px solid #e6e5df;
+  border-radius: 32px;
+
+  color: var(--card-text);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+
+  // Popular plan theme
+  &.popular {
+    --card-bg: #14362a;
+    --card-text: #ffffff;
+    --card-muted: #9ab5a8;
+    --card-feature: #c5d8ce;
+    --check-bg: #d0f34d;
+    --check-color: #17251c;
+    --button-bg: #d0f34d;
+    --button-color: #17251c;
+    --price-color: #d0f34d;
+
+    border-color: transparent;
+
+    box-shadow: 0 15px 40px rgba(20, 54, 42, 0.12);
+  }
+}
+
+// =========================================
+// POPULAR BADGE
+// =========================================
+
+.popular-badge {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  padding: 8px 18px;
+
+  background: #d0f34d;
+  border-radius: 30px;
+
+  color: #17251c;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  box-shadow: 0 6px 20px rgba(185, 225, 60, 0.3);
+}
+
+// =========================================
+// PLAN HEADER
+// =========================================
+
+.plan-header {
+  h3 {
+    margin: 0 0 6px;
+
+    font-family: Georgia, serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+
+  p {
+    margin: 0;
+
+    color: var(--card-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+}
+
+// =========================================
+// PRICE
+// =========================================
+
+.price-section {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.price {
+  color: var(--price-color);
+  font-family: Georgia, serif;
+  font-size: clamp(2.8rem, 4vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.price-period,
+.billing-text {
+  color: var(--card-muted);
+}
+
+.price-period {
+  font-size: 0.9rem;
+}
+
+.billing-text {
+  font-size: 0.78rem;
+}
+
+// =========================================
+// FEATURES
+// =========================================
+
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  flex: 1;
+  margin: 4px 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    color: var(--card-feature);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+}
+
+.feature-icon {
+  display: grid;
+  place-items: center;
+
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+
+  background: var(--check-bg);
+  border-radius: 50%;
+
+  color: var(--check-color);
+
+  ion-icon {
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+}
+
+// =========================================
+// BUTTON
+// =========================================
+
+.plan-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  width: 100%;
+  min-height: 48px;
+  margin-top: auto;
+  padding: 12px 20px;
+
+  background: var(--button-bg);
+  border-radius: 40px;
+
+  color: var(--button-color);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: filter 0.2s ease;
+
+  ion-icon {
+    font-size: 1rem;
+    transition: transform 0.2s ease;
+  }
+
+  &:hover {
+    filter: brightness(1.08);
+
+    ion-icon {
+      transform: translateX(4px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid #91b64b;
+    outline-offset: 3px;
+  }
+}
+
+// =========================================
+// RESPONSIVE
+// =========================================
+
+@media (hover: hover) {
+  .pricing-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(20, 54, 42, 0.1);
+  }
+}
+
+@media (max-width: $MAX-WIDTH-RESPONSIVE) {
+  .pricing-card {
+    min-height: auto;
+    gap: 22px;
+    border-radius: 26px;
+  }
+
+  .features {
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pricing-card,
+  .plan-button,
+  .plan-button ion-icon {
+    transition: none;
+  }
+
+  .pricing-card:hover,
+  .plan-button:hover ion-icon {
+    transform: none;
+  }
+}

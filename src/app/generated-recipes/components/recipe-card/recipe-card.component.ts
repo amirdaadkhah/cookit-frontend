@@ -27,7 +27,7 @@ export class RecipeCardComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.coverImage = this.recipeImageService.getImage(this.recipe.recipe_id);
+    this.coverImage = this.recipeImageService.getImage(this.recipe.recipe_id, null);
   }
 
   selectRecipe(): void {

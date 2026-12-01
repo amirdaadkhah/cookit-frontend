@@ -14,6 +14,7 @@ export class CardComponent {
   @Input() icon: string = '';
   @Input() title: string = '';
   @Input() description: string = '';
+  @Input() index: string = '';
 
   constructor() { }
 }

@@ -1,0 +1,42 @@
+<div class="pricing-card" [class.popular]="plan.popular">
+  @if (plan.popular) {
+  <div class="popular-badge">
+    Most popular
+  </div>
+  }
+
+  <!-- Plan name -->
+  <div class="plan-header">
+    <h3>{{ plan.name }}</h3>
+    <p>{{ plan.description }}</p>
+  </div>
+
+  <!-- Price -->
+  <div class="price-section">
+    <div class="price-row">
+      <span class="price">${{ price }}</span>
+      <span class="price-period">
+        / month
+      </span>
+    </div>
+    <span class="billing-text">{{ billingText }}</span>
+  </div>
+
+  <!-- Features -->
+  <ul class="features">
+    @for (feature of plan.features; track feature) {
+    <li>
+      <span class="feature-icon">
+        <ion-icon name="checkmark"></ion-icon>
+      </span>
+      <span>{{ feature }}</span>
+    </li>
+    }
+  </ul>
+
+  <!-- CTA -->
+  <button type="button" class="plan-button" (click)="onSelectPlan()">
+    {{ plan.buttonText }}
+    <ion-icon name="arrow-forward"></ion-icon>
+  </button>
+</div>

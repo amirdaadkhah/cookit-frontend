@@ -8,6 +8,8 @@ import { PresentHeaderComponent } from '../home components/present-header/presen
 import { AboutAlgorithmComponent } from '../home components/about-algorithm/about-algorithm.component';
 import { FooterComponent } from '../footer/footer.component';
 import { ReviewsComponent } from '../home components/reviews/reviews.component';
+import { PricingComponent } from '../pricing/pricing.component';
+import { HowItWorksExampleComponent } from '../home components/how-it-works-example/how-it-works-example.component';
 
 
 @NgModule({
@@ -19,7 +21,9 @@ import { ReviewsComponent } from '../home components/reviews/reviews.component';
     PresentHeaderComponent,
     AboutAlgorithmComponent,
     FooterComponent,
-    ReviewsComponent
+    ReviewsComponent,
+    PricingComponent,
+    HowItWorksExampleComponent
   ],
   declarations: [HomePage]
 })

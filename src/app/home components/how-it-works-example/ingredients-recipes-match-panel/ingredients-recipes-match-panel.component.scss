@@ -9,8 +9,8 @@
   width: 100%;
   max-width: 1440px;
   margin-inline: auto;
-  padding: clamp(16px, 3vw, 32px);
-  background: $BACKGROUND;
+  padding: 30px $HOME-PAGE-SIDE_PADDING;
+  background: white;
   box-sizing: border-box;
 
   @media (max-width: $MAX-WIDTH-RESPONSIVE) {

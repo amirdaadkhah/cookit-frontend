@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { IonicModule } from '@ionic/angular';
 import { IngredientsRecipesMatchPanelComponent } from './ingredients-recipes-match-panel/ingredients-recipes-match-panel.component';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-how-it-works-example',
@@ -14,5 +15,9 @@ import { IngredientsRecipesMatchPanelComponent } from './ingredients-recipes-mat
 })
 export class HowItWorksExampleComponent {
 
-  constructor() { }
+  constructor(private router: Router) { }
+
+    onStartDemo(): void {
+    this.router.navigate(['/demo']);
+  }
 }
