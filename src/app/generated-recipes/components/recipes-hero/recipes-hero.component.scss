@@ -5,43 +5,13 @@
   flex-direction: row;
   position: relative;
   overflow: hidden;
-  padding: 20px calc($HOME-PAGE-SIDE_PADDING/2);
+  padding: 50px calc($HOME-PAGE-SIDE_PADDING/2);
   border-radius: 0 0 48px 48px;
   background: $BACKGROUND;
 
-  .back-button {
-    width: 48px;
-    height: 48px;
-    place-items: center;
-    border: 0;
-    padding: 10px;
-    margin: 10px;
-    border-radius: 50%;
-    background: $CARD-BACK-BUTTON-COLOR;
-    box-shadow: 0 8px 30px rgba(23, 17, 46, 0.08);
-    cursor: pointer;
-
-    transition:
-      transform 180ms ease,
-      box-shadow 180ms ease;
-
-    ion-icon {
-      font-size: 24px;
-    }
-
-    &:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 32px rgba(23, 17, 46, 0.12);
-    }
-
-    &:active {
-      transform: translateY(0);
-    }
-  }
-
   .hero-content {
     display: flex;
-    // flex-direction: row;
+    flex-direction: column;
     align-items: center;
     gap: clamp(32px, 5vw, 80px);
     width: 100%;
@@ -52,19 +22,6 @@
       min-width: 50vw;
       flex: 1 1 50%;
 
-      .hero-label {
-        display: inline-flex;
-        align-items: center;
-        padding: 8px 14px;
-        margin: 18px 0;
-        border-radius: 100px;
-        background: rgba(111, 74, 255, 0.08);
-        color: $CARD-HERO-LABEL-COLOR;
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 0.5px;
-      }
-
       h1 {
         margin: 0;
         font-size: clamp(44px, 6vw, 82px);
@@ -73,11 +30,7 @@
         color: $CARD-TEXT-COLOR;
 
         span {
-          background:
-            linear-gradient(90deg,
-              #7048ff,
-              #d658b0,
-              #ff734b);
+          background: $COLOR-TERRACOTTA;
           background-clip: text;
           -webkit-background-clip: text;
           color: transparent;
@@ -89,32 +42,88 @@
         margin-top: 26px;
         font-size: 18px;
         line-height: 1.6;
-        color: #65606f;
+        color: $COLOR-CHAROCOAL;
       }
+    }
 
-      .ingredients-summary {
-        display: inline-flex;
+    .ingredients-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: 10px;
+      background: white;
+      padding: 20px;
+      border: 1px solid $CARD-BORDER;
+      border-radius: 26px;
+
+      .fridge-span {
+        display: flex;
+        color: $CARD-TEXT-SECONDARY;
+        justify-content: flex-start;
         align-items: center;
-        gap: 10px;
-        color: $CARD-TEXT-COLOR;
-        margin-top: 20px;
-        padding: 14px 20px;
-        background: white;
-        border: 1px solid rgba(30, 20, 50, 0.08);
-        border-radius: 50px;
-        box-shadow: 0 8px 30px rgba(20, 15, 40, 0.08);
 
-        .add-more-button {
-          padding: 0;
-          border: 0;
-          background: transparent;
-          color: $CARD-HERO-LABEL-COLOR;
-          font-weight: bold;
-          font: inherit;
-          cursor: pointer;
+        .fridge-icon {
+          padding: 5px;
         }
       }
     }
+
+    .ingredient-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      background: #f5f4ed;
+      border: 1px solid $CARD-BORDER;
+      border-radius: 30px;
+      color: $COLOR-TEXT;
+      font-size: 0.88rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+
+      ion-icon {
+        color: $CARD-GREEN;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+      }
+
+      &.add-more-button {
+        background: transparent;
+        border: 1px dashed $CARD-BORDER;
+      }
+
+      &:hover {
+        background: #eceee2;
+        border-color: $CARD-BORDER-HOVER;
+        transform: translateY(-2px);
+      }
+
+      &:active {
+        transform: scale(0.96);
+      }
+
+      &.selected {
+        background: $CARD-LIME;
+        border-color: transparent;
+        color: $COLOR-TERRACOTTA;
+        box-shadow: 0 4px 12px rgba(185, 225, 60, 0.25);
+
+        ion-icon {
+          color: $COLOR-TERRACOTTA;
+        }
+
+        .check-icon {
+          font-size: 1.1rem;
+        }
+      }
+    }
+
   }
 }
 
@@ -139,7 +148,7 @@
 // Mobile
 @media (max-width: $MAX-WIDTH-RESPONSIVE) {
   .hero {
-    padding: 10px calc($HOME-PAGE-SIDE_PADDING_MOBILE/2) 0px;
+    padding: 10px calc($HOME-PAGE-SIDE_PADDING_MOBILE);
     border-radius: 0 0 32px 32px;
     flex-direction: column;
 
@@ -153,7 +162,7 @@
 
       .hero-copy {
         h1 {
-          font-size: clamp(14px, 6vw, 32px);
+          font-size: 10vw;
           letter-spacing: -0.035em;
         }
 

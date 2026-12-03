@@ -1,35 +1,37 @@
 <div class="hero">
-  <button type="button" class="back-button" (click)="goBack()">
-    <ion-icon name="arrow-back-outline"></ion-icon>
-  </button>
-
   <div class="hero-content">
     <div class="hero-copy">
-      <span class="hero-label">
-        ✦ MIXIWA generated
-      </span>
-
       <h1>
-        Your recipes are
-        <span>ready to enjoy!</span>
+        <span>{{ recipesCount }}</span>
+        Recipes from your
+        <span>{{ payload.ingredientIds.length }}</span>
+        ingredients.
       </h1>
 
       <p>
-        We found
-        <strong>{{ recipesCount }}</strong>
-        delicious possibilities based on your selected ingredients.
+        Ranked by what you already have, and how good it is for you. <strong>Tap any recipe</strong> for the full
+        method.
       </p>
 
       <!-- Ingredients Summary -->
-      <div class="ingredients-summary">
-        <span>
-          🧺
-        </span>
-        <strong>
-          {{ payload.ingredientIds.length }} ingredients
-        </strong>
-        <button class="add-more-button" (click)="addMoreIngredients()">+ add more</button>
+      <div class="ingredients-list">
+        <span class="fridge-span"><ion-icon class="fridge-icon" name="bag-outline"></ion-icon> Your fridge</span>
+        @for (ingredient of ingredients; track ingredient.name) {
+        <button class="ingredient-chip" [class.selected]="selectedIngredients.includes(ingredient.name)"
+          (click)="toggleIngredient(ingredient.name)">
+          <ion-icon [name]="ingredient.icon"></ion-icon>
+          <span>{{ ingredient.name }}</span>
+          @if (selectedIngredients.includes(ingredient.name)) {
+          <ion-icon class="check-icon" name="checkmark-circle">
+          </ion-icon>
+          }
+        </button>
+        }
+
+        <button class="ingredient-chip add-more-button" (click)="addMoreIngredients()">
+          <ion-icon name="add-outline"></ion-icon>
+          <span>Add ingredient</span>
+        </button>
       </div>
     </div>
   </div>
-</div>

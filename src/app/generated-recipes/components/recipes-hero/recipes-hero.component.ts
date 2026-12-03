@@ -20,10 +20,37 @@ export class RecipesHeroComponent {
   @Input({ required: true }) payload!: SearchForRecipePayload;
   @Output() back = new EventEmitter<void>();
 
+    ingredients = [
+    { name: 'Eggs', icon: 'egg-outline' },
+    { name: 'Spinach', icon: 'leaf-outline' },
+    { name: 'Feta', icon: 'pizza-outline' },
+    { name: 'Rice', icon: 'grain-outline' },
+    { name: 'Chicken', icon: 'restaurant-outline' },
+    { name: 'Tomatoes', icon: 'nutrition-outline' },
+    { name: 'Lemon', icon: 'nutrition-outline' },
+    { name: 'Bread', icon: 'fast-food-outline' },
+    { name: 'Milk', icon: 'water-outline' },
+    { name: 'Carrots', icon: 'nutrition-outline' },
+    { name: 'Salmon', icon: 'fish-outline' },
+    { name: 'Banana', icon: 'nutrition-outline' }
+  ];
+
+  selectedIngredients: string[] = [
+    'Eggs',
+    'Spinach',
+    'Feta'
+  ];
   constructor(private router: Router) { }
 
-  goBack(): void {
-    this.back.emit();
+  toggleIngredient(name: string): void {
+    this.selectedIngredients =
+      this.selectedIngredients.includes(name)
+        ? this.selectedIngredients.filter(item => item !== name)
+        : [...this.selectedIngredients, name];
+  }
+
+  clearIngredients(): void {
+    this.selectedIngredients = [];
   }
 
   addMoreIngredients(): void {
