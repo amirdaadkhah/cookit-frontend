@@ -1,0 +1,90 @@
+@use '../../../theme/variables' as *;
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.stats-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 0 calc($HOME-PAGE-SIDE_PADDING/2) 20px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 0 0 calc((100% - 12px) / 2);
+  min-width: 0;
+  padding: 16px 20px;
+  box-sizing: border-box;
+  background: white;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(30, 45, 30, 0.06);
+  border-radius: 18px;
+  transition: background 0.2s ease;
+
+  .stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    aspect-ratio: 1;
+    border-radius: 12px;
+    background: #edf6cd;
+    color: $COLOR-OLIVE-GREEN;
+
+    ion-icon {
+      font-size: 1.25rem;
+    }
+  }
+
+  .stat-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .stat-value {
+    color: $COLOR-CHAROCOAL;
+    font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .stat-label {
+    color: $CARD-TEXT-SECONDARY;
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: $MAX-WIDTH-RESPONSIVE) {
+  .stats-container {
+    gap: 10px;
+    padding: 10px $HOME-PAGE-SIDE_PADDING_MOBILE;
+  }
+
+  .stat-card {
+    flex-basis: calc((100% - 10px) / 2);
+    padding: 12px;
+    gap: 10px;
+    border-radius: 14px;
+
+    .stat-icon {
+      width: 34px;
+
+      ion-icon {
+        font-size: 1rem;
+      }
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+    }
+  }
+}

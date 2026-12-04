@@ -6,6 +6,9 @@
       (back)="goBack()">
     </app-recipes-hero>
 
+    <app-recipe-avarege-info [stats]="recipeStats()"></app-recipe-avarege-info>
+
+    <app-match-recipes></app-match-recipes>
     <!-- RECIPE SELECTOR -->
     <section class="recipe-selection">
       <div class="eyebrow">
@@ -17,7 +20,7 @@
       </span>
 
       <div class="recipe-list">
-        @for (recipe of recipes(); track recipe.recipe_id) {
+        @for (recipe of filteredRecipes(); track recipe.recipe_id) {
         <app-recipe-card [recipe]="recipe" [selected]="selectedRecipeId !==null"
           (recipeSelected)="selectRecipe($event)">
         </app-recipe-card>

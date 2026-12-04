@@ -1,0 +1,119 @@
+@use '../../../theme/variables' as *;
+
+:host {
+  display: block;
+  min-width: 0;
+  width: 100%;
+}
+
+.filter-header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px calc($HOME-PAGE-SIDE_PADDING/2);
+  background: $BACKGROUND;
+}
+
+.filter-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 8px;
+  padding: 9px 16px;
+  background: white;
+  border: 1px solid $CARD-BORDER;
+  border-radius: 30px;
+  color: $CARD-TEXT-SECONDARY;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+
+  .filter-count {
+    min-width: 21px;
+    padding: 3px 6px;
+    border-radius: 20px;
+    background: #eeeee9;
+    font-size: 0.7rem;
+    text-align: center;
+  }
+
+  &.active {
+    background: $COLOR-CHAROCOAL;
+    color: white;
+
+    .filter-count {
+      background: $CARD-LIME;
+      color: $COLOR-CHAROCOAL;
+    }
+  }
+}
+
+.sort-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  label {
+    color: $COLOR-SUBTITLE-TEXT;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  // select {
+  //   padding: 10px 16px;
+  //   background: white;
+  //   border: 1px solid $CARD-BORDER;
+  //   border-radius: 30px;
+  //   color: $COLOR-CHAROCOAL;
+  //   font: inherit;
+  //   font-size: 0.85rem;
+  //   cursor: pointer;
+  // }
+
+  .select-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding: 10px 38px 10px 16px;
+      background: white;
+      border: 1px solid $CARD-BORDER;
+      border-radius: 30px;
+      color: $COLOR-CHAROCOAL;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    ion-icon {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.9rem;
+      color: $CARD-TEXT-PRIMARY;
+      pointer-events: none;
+    }
+  }
+}

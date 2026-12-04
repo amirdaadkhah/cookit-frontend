@@ -1,0 +1,18 @@
+<div class="stats-container">
+  @for (stat of stats; track stat.label) {
+    <div class="stat-card">
+      <div class="stat-icon">
+        <ion-icon [name]="stat.icon"></ion-icon>
+      </div>
+
+      <div class="stat-content">
+        <span class="stat-value">
+          {{ stat.value }}
+        </span>
+        <span class="stat-label">
+          {{ stat.label }}
+        </span>
+      </div>
+    </div>
+  }
+</div>

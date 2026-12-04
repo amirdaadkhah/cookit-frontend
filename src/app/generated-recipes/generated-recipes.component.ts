@@ -10,6 +10,8 @@ import { RecipeResultService } from '../services/recipe-result.service';
 import { RecipeService } from '../services/recipe.service';
 import { RecipePayload } from '../models/recipe.model';
 import { FooterComponent } from '../footer/footer.component';
+import { RecipeAvaregeInfoComponent } from './recipe-avarege-info/recipe-avarege-info.component';
+import { MatchRecipesComponent } from './match-recipes/match-recipes.component';
 
 @Component({
   selector: 'app-generated-recipes',
@@ -22,13 +24,16 @@ import { FooterComponent } from '../footer/footer.component';
     RecipeCardComponent,
     RecipeDetailComponent,
     RecipesHeroComponent,
-    FooterComponent
+    FooterComponent,
+    RecipeAvaregeInfoComponent,
+    MatchRecipesComponent
   ]
 })
 export class GeneratedRecipesComponent {
   readonly selectedRecipeDetails = signal<RecipePayload | null>(null);
   readonly loadingRecipeDetails = signal(false);
   readonly recipes = this.recipeResultService.recipes;
+  readonly filteredRecipes = this.recipeResultService.filteredRecipes;
   readonly payload = computed(() => {
     const payload = this.recipeResultService.payload();
     if (!payload) {
@@ -37,12 +42,12 @@ export class GeneratedRecipesComponent {
     return payload;
   });
   selectedRecipeId: string = this.recipeResultService.recommendedRecipe()!.recipe_id;
+  readonly recipeStats = this.recipeResultService.recipeStats;
 
   constructor(
     private router: Router,
     private recipeResultService: RecipeResultService,
-    private recipeService: RecipeService) 
-    {
+    private recipeService: RecipeService) {
     const recipe = this.recipeResultService.recommendedRecipe();
     if (recipe) {
       this.selectRecipe(recipe);

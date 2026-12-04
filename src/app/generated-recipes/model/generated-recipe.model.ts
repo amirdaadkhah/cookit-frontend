@@ -7,7 +7,7 @@ export interface RecipeSearchResult {
   missing_count: number;
   score: number;
   nutrition: RecipeNutrition,
-  tags: string[], 
+  tags: string[],
   times: RecipeCookingTimes,
   vegan: boolean,
   vegetarian: boolean

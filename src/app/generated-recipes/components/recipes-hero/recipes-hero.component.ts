@@ -1,6 +1,6 @@
 import { SearchForRecipePayload } from '@/app/services/recipe.service';
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Router } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
 
@@ -14,12 +14,14 @@ import { IonicModule } from '@ionic/angular';
     IonicModule
   ]
 })
-export class RecipesHeroComponent {
+export class RecipesHeroComponent implements OnInit {
   @Input() recipesCount: number = 0;
   @Input() recipeId: string = '';
   @Input({ required: true }) payload!: SearchForRecipePayload;
   @Output() back = new EventEmitter<void>();
 
+  // TODO: get from ing-selectore before recipe generating
+    // TODO: get icons from json file
     ingredients = [
     { name: 'Eggs', icon: 'egg-outline' },
     { name: 'Spinach', icon: 'leaf-outline' },
@@ -34,13 +36,18 @@ export class RecipesHeroComponent {
     { name: 'Salmon', icon: 'fish-outline' },
     { name: 'Banana', icon: 'nutrition-outline' }
   ];
-
+  // TODO: get from ing-selectore before recipe generating
   selectedIngredients: string[] = [
     'Eggs',
     'Spinach',
     'Feta'
   ];
-  constructor(private router: Router) { }
+  constructor(private router: Router) { 
+  }
+  ngOnInit(): void {
+    console.log('###--, ', this.payload)
+    this.ingredients.push({name: String(this.payload.ingredientIds[0]) , icon: 'nutrition-outline'})
+  }
 
   toggleIngredient(name: string): void {
     this.selectedIngredients =
