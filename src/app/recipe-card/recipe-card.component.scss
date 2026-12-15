@@ -1,0 +1,289 @@
+@use '../../theme/variables' as *;
+
+$border: rgba(30, 45, 30, 0.08);
+$muted: #92958b;
+$surface: #fcfcf8;
+$soft-green: #edf5cf;
+
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+}
+
+.recipe-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: 24px;
+  box-shadow: 0 6px 24px rgba(30, 45, 30, 0.05);
+
+  transition: box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 10px 30px rgba(30, 45, 30, 0.09);
+  }
+}
+
+// COVER
+.recipe-cover {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #e8eee3;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+// COVER BADGES
+.match-badge,
+.time-badge,
+.favorite-button {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 30px;
+}
+
+.match-badge,
+.time-badge {
+  left: 12px;
+  padding: 6px 11px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.match-badge {
+  top: 12px;
+  background: rgba(252, 252, 248, 0.95);
+  color: $COLOR-CHAROCOAL;
+}
+
+.time-badge {
+  bottom: 12px;
+  gap: 5px;
+  background: rgba(25, 45, 35, 0.8);
+  color: white;
+  backdrop-filter: blur(6px);
+}
+
+.favorite-button {
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  aspect-ratio: 1;
+  background: rgba(252, 252, 248, 0.9);
+  color: $COLOR-CHAROCOAL;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+
+  &.active {
+    color: $COLOR-TERRACOTTA;
+  }
+}
+
+// CONTENT
+.recipe-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 12px;
+  padding: 14px 10px 8px;
+}
+
+.recipe-meta,
+.rating,
+.recipe-highlight,
+.ingredient-list,
+.ingredient,
+.recipe-footer,
+.ingredient-progress,
+.view-button {
+  display: flex;
+  align-items: center;
+}
+
+// META
+.recipe-meta {
+  flex-wrap: wrap;
+  gap: 8px;
+  color: $muted;
+  font-size: 0.75rem;
+
+  > span + span::before {
+    content: '·';
+    margin-right: 8px;
+    color: #b7bab1;
+  }
+}
+
+.rating {
+  gap: 4px;
+
+  ion-icon {
+    color: #efbf51;
+    font-size: 0.85rem;
+  }
+}
+
+// TITLE AND DESCRIPTION
+.recipe-title {
+  margin: 0;
+  color: $COLOR-CHAROCOAL;
+  font: 700 1.4rem / 1.25 Georgia, serif;
+  letter-spacing: -0.3px;
+}
+
+.recipe-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+
+  margin: 0;
+  color: $muted;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+// HIGHLIGHT
+.recipe-highlight {
+  align-items: flex-start;
+  gap: 6px;
+  color: $COLOR-GREEN;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.4;
+
+  ion-icon {
+    flex-shrink: 0;
+    font-size: 0.95rem;
+  }
+}
+
+// INGREDIENTS
+.ingredient-list {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ingredient {
+  gap: 4px;
+  padding: 5px 10px;
+  border: 1px solid transparent;
+  border-radius: 30px;
+  font-size: 0.72rem;
+  line-height: 1.3;
+
+  &.available {
+    background: $soft-green;
+    color: $COLOR-CHAROCOAL;
+  }
+
+  &.missing {
+    border: 1px dashed #d7dad0;
+    color: $muted;
+  }
+
+  ion-icon {
+    font-size: 0.85rem;
+  }
+}
+
+// FOOTER
+.recipe-footer {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid $border;
+}
+
+.ingredient-progress {
+  gap: 10px;
+}
+
+.progress-track {
+  width: 56px;
+  height: 6px;
+  overflow: hidden;
+  background: #e8e9e3;
+  border-radius: 20px;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+
+.progress-label {
+  color: $muted;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.view-button {
+  gap: 6px;
+  padding: 6px 0;
+  background: transparent;
+  color: $COLOR-CHAROCOAL;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  ion-icon {
+    transition: transform 0.2s ease;
+  }
+
+  &:hover ion-icon {
+    transform: translateX(3px);
+  }
+}
+
+button:focus-visible {
+  outline: 2px solid $COLOR-GREEN;
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .recipe-card {
+    border-radius: 20px;
+  }
+
+  .recipe-title {
+    font-size: 1.25rem;
+  }
+
+  .recipe-content {
+    padding-inline: 8px;
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recipe-card,
+  .progress-fill,
+  .view-button ion-icon {
+    transition: none;
+  }
+}
+
+
+// TODO: make this file optimal

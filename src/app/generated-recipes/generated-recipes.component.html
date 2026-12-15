@@ -1,7 +1,7 @@
-<ion-content class="ion-padding"  [scrollEvents]="true">
+<ion-content class="ion-padding" [scrollEvents]="true">
   <div>
-    <!-- HERO - if Signal<SearchForRecipePayload | null> not null -->
-    <app-recipes-hero [recipesCount]="recipes().length" [payload]="payload()" (back)="goBack()"></app-recipes-hero>
+    <!-- HERO -->
+    <app-recipes-hero [recipesCount]="recipes().length" [payload]="payload()" [allIngredients]="allRecipesIngredients()" (back)="goBack()"></app-recipes-hero>
     <app-recipe-avarege-info [stats]="recipeStats()"></app-recipe-avarege-info>
     <app-match-recipes></app-match-recipes>
     @if (recommendedRecipe(); as recipe) {

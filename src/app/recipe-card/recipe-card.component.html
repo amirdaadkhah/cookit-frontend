@@ -1,0 +1,94 @@
+<article class="recipe-card">
+  <!-- COVER IMAGE -->
+  <div class="recipe-cover">
+    <img [src]="imageUrl()" [alt]="recipe().title" loading="lazy" decoding="async" />
+    <!-- Match badge -->
+    <span class="match-badge">{{ matchPercentage() }}% match</span>
+
+    <!-- Favorite button -->
+    <button type="button" class="favorite-button" [class.active]="isFavorite()" [attr.aria-pressed]="isFavorite()"
+      [attr.aria-label]="isFavorite()
+        ? 'Remove from favorites'
+        : 'Add to favorites'" (click)="favoriteClicked.emit(recipe().recipe_id)">
+      <ion-icon [name]="isFavorite() ? 'heart' : 'heart-outline'"></ion-icon>
+    </button>
+
+    <!-- Cooking time -->
+    @if (recipe().times?.totalMin != null) {
+    <span class="time-badge">
+      <ion-icon name="time-outline"></ion-icon>
+      {{ recipe().times.totalMin }} min
+    </span>
+    }
+  </div>
+
+  <!-- CONTENT -->
+  <div class="recipe-content">
+    <!-- Nutrition and rating -->
+    <div class="recipe-meta">
+      @if (recipe().rating != null) {
+      <span class="rating">
+        <ion-icon name="star"></ion-icon>
+        {{ recipe().rating }}
+      </span>
+      }
+      @if (recipe().nutrition?.kcal != null) {
+      <span>{{ recipe().nutrition.kcal }} kcal</span>
+      }
+      @if (recipe().nutrition?.protein != null) {
+      <span>{{ recipe().nutrition.protein }}g protein</span>
+      }
+    </div>
+
+    <!-- Title -->
+    <h3 class="recipe-title">{{ recipe().title }}</h3>
+
+    <!-- Description -->
+    @if (recipe().description) {
+    <p class="recipe-description">{{ recipe().description }}</p>
+    }
+
+    <!-- Highlight -->
+    @if (highlight(); as text) {
+    <div class="recipe-highlight">
+      <ion-icon name="sparkles-outline"></ion-icon>
+      <span>{{ text }}</span>
+    </div>
+    }
+
+    <!-- Ingredients -->
+    <div class="ingredient-list">
+      @for (ingredient of matchedIngredients(); track $index) {
+      <span class="ingredient available">
+        <ion-icon name="checkmark-outline"></ion-icon>
+        {{ ingredient.name }}
+      </span>
+      }
+
+      @for (ingredient of missingIngredients(); track $index) {
+      <span class="ingredient missing">
+        {{ ingredient.name }} · missing
+      </span>
+      }
+    </div>
+
+    <!-- FOOTER -->
+    <div class="recipe-footer">
+      <div class="ingredient-progress">
+        <div class="progress-track" role="progressbar" aria-label="Ingredient match"
+          [attr.aria-valuenow]="matchPercentage()" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-fill" [style.width.%]="matchPercentage()" [style.background]="progressColor()"></div>
+        </div>
+        <span class="progress-label">
+          {{ matchedCount() }}/{{ totalIngredients() }}
+          ingredients
+        </span>
+      </div>
+
+      <button type="button" class="view-button" (click)="recipeClicked.emit(recipe().recipe_id)">
+        View
+        <ion-icon name="arrow-forward-outline"></ion-icon>
+      </button>
+    </div>
+  </div>
+</article>

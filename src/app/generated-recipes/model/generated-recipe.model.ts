@@ -1,3 +1,5 @@
+import { RecipeIngredient } from "@/app/models/recipe.model";
+
 export interface RecipeSearchResult {
   recipe_id: string;
   title: string;
@@ -6,16 +8,22 @@ export interface RecipeSearchResult {
   main_match_count: number;
   missing_count: number;
   score: number;
-  nutrition: RecipeNutrition,
-  tags: string[],
-  times: RecipeCookingTimes,
-  vegan: boolean,
-  vegetarian: boolean
-}
+  nutrition: RecipeNutrition;
+  tags: string[];
+  times: RecipeCookingTimes;
+  vegan: boolean;
+  vegetarian: boolean;
 
-export interface RecipeIngredient {
-  name: string;
-  amount?: string;
+  // Additional information for recipe cards
+  imageUrl?: string;
+  description?: string;
+  servings?: number;
+  rating?: number;
+  reviewCount?: number;
+
+  matchedIngredients?: RecipeIngredient[];
+  missingIngredients?: RecipeIngredient[];
+  highlights?: string[];
 }
 
 export interface RecipeStep {
@@ -26,7 +34,7 @@ export interface RecipeStep {
 export interface RecipeNutrition {
   kcal: number;
   portion: string;
-  protein: number
+  protein: number;
 }
 
 export interface RecipeCookingTimes {
@@ -39,3 +47,28 @@ export type RecipeDifficulty =
   | 'Easy'
   | 'Medium'
   | 'Hard';
+
+export interface RecipeCardStat {
+  icon: string;
+  label: string;
+  value: string;
+}
+
+export const RECIPE_CARD_STATS = {
+  time: {
+    icon: 'time-outline',
+    label: 'Total time'
+  },
+  calories: {
+    icon: 'flame-outline',
+    label: 'Calories'
+  },
+  protein: {
+    icon: 'fitness-outline',
+    label: 'Protein'
+  },
+  servings: {
+    icon: 'people-outline',
+    label: 'Servings'
+  }
+} as const;

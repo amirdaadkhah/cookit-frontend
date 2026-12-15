@@ -12,6 +12,8 @@ import { StepsBlockComponent } from './steps-block/steps-block.component';
 import { TagsBlockComponent } from './tags-block/tags-block.component';
 import { TagsSearchService } from '../services/tags-search.service';
 import { SubrecipesComponent } from './subrecipes/subrecipes.component';
+import { RecipeImportService } from '../services/recipe-import.service';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   selector: 'app-recipe-manager',
@@ -53,7 +55,8 @@ export class RecipeManagerComponent {
     private readonly toastController: ToastController,
     private readonly alertController: AlertController,
     private recipeService: RecipeService,
-    private tagService: TagsSearchService
+    private tagService: TagsSearchService,
+    private recipeImportService: RecipeImportService
   ) {
     if (this.ingredientsArray.length === 0) {
       this.addIngredient();
@@ -138,10 +141,31 @@ export class RecipeManagerComponent {
     console.error('Failed to save recipe:', err);
   }
 
-  copyGeneratedJson(): void {
-    const payload = this.buildPayload();
-    navigator.clipboard.writeText(JSON.stringify(payload, null, 2));
-    this.showToast('JSON copied to clipboard.', 2200, 'success', 'top');
+  async copyGeneratedJson(): Promise<void> {
+    // const payload = this.buildPayload();
+    // navigator.clipboard.writeText(JSON.stringify(payload, null, 2));
+    // this.showToast('JSON copied to clipboard.', 2200, 'success', 'top');
+
+    const payloads: RecipePayload[] = await this.recipeImportService.importRecipes();
+    await navigator.clipboard.writeText(JSON.stringify(payloads, null, 2));
+
+    for (const payload of payloads) {
+      try {
+        const res = await firstValueFrom(
+          this.recipeService.addRecipe(payload)
+        );
+        console.log('Recipe saved:', payload.title, res);
+        this.onSaveSuccess(payload);
+      } catch (error) {
+        console.error('Failed to save:', payload.title, error);
+        this.onSaveError(error);
+      }
+    }
+    // this.recipeService.addRecipe(payload).subscribe({
+    //   next: (res) => this.onSaveSuccess(payload),
+    //   error: (err) => this.onSaveError(err),
+    // });
+
   }
 
   resetForm(): void {

@@ -3,7 +3,7 @@
     <h1>
       <span>{{ recipesCount }}</span>
       Recipes from your
-      <span>{{ payload.ingredientIds.length }}</span>
+      <span>{{ payload().ingredientIds.length }}</span>
       ingredients.
     </h1>
 
@@ -15,12 +15,12 @@
     <!-- Ingredients Summary -->
     <div class="ingredients-list">
       <span class="fridge-span"><ion-icon class="fridge-icon" name="bag-outline"></ion-icon> Your fridge</span>
-      @for (ingredient of ingredients; track ingredient.name) {
-      <button class="ingredient-chip" [class.selected]="selectedIngredients.includes(ingredient.name)"
-        (click)="toggleIngredient(ingredient.name)">
-        <ion-icon [name]="ingredient.icon"></ion-icon>
-        <span>{{ ingredient.name }}</span>
-        @if (selectedIngredients.includes(ingredient.name)) {
+      @for (ingredientChip of ingredientChips(); track ingredientChip.name) {
+      <button class="ingredient-chip" [class.selected]="selectedIngredients().includes(ingredientChip.name)"
+        (click)="toggleIngredient(ingredientChip.name)">
+        <ion-icon [name]="ingredientChip.icon"></ion-icon>
+        <span>{{ ingredientChip.name }}</span>
+        @if (selectedIngredients().includes(ingredientChip.name)) {
         <ion-icon class="check-icon" name="checkmark-circle">
         </ion-icon>
         }

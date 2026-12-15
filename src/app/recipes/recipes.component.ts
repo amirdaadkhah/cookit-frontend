@@ -15,28 +15,28 @@ import { RecipeSearchResult } from '../generated-recipes/model/generated-recipe.
     IonicModule
   ]
 })
-export class RecipesComponent  implements OnInit {
+export class RecipesComponent implements OnInit {
   recipes: RecipeSearchResult[] = [];
   filters: RecipeFilter = {};
   isLoading = false;
 
   categories = [
-  'Breakfast',
-  'Lunch',
-  'Dinner',
-  'Dessert',
-  'Snack',
-  'Salad',
-  'Soup'
-];
+    'Breakfast',
+    'Lunch',
+    'Dinner',
+    'Dessert',
+    'Snack',
+    'Salad',
+    'Soup'
+  ];
 
-errorMessage = '';
+  errorMessage = '';
 
-placeholderImage = 'assets/images/dummy_food.png';
+  placeholderImage = 'assets/images/dummy_food.png';
 
   constructor(
     private recipeService: RecipeService
-  ) { 
+  ) {
 
   }
 
@@ -60,12 +60,12 @@ placeholderImage = 'assets/images/dummy_food.png';
     });
   }
 
-    applyFilters(filters: RecipeFilter) {
+  applyFilters(filters: RecipeFilter) {
     this.filters = filters;
     this.loadRecipes();
   }
 
-    resetFilters() {
+  resetFilters() {
     this.filters = {};
     this.loadRecipes();
   }

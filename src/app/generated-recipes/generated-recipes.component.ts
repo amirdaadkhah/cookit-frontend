@@ -43,9 +43,26 @@ export class GeneratedRecipesComponent {
 
   readonly remainingRecipes = computed(() => {
     const recommendedId = this.recommendedRecipe()?.recipe_id;
-    return this.filteredRecipes().filter(recipe => 
+    return this.filteredRecipes().filter(recipe =>
       recipe.recipe_id !== recommendedId
     );
+  })
+
+  readonly allRecipesIngredients = computed(() => {
+    const ingredients = this.filteredRecipes().flatMap(recipe => [
+      ...(recipe.matchedIngredients ?? []),
+      ...(recipe.missingIngredients ?? [])
+    ]);
+
+    // remove the same ingredients and return an array of them
+    return [...new Map(
+      ingredients
+        .filter(ingredient => 
+          ingredient.ingredientId !== null &&
+          ingredient.isMain === true
+        )
+        .map(ingredient => [ingredient.ingredientId, ingredient])
+    ).values()];
   })
 
   constructor(
@@ -56,7 +73,7 @@ export class GeneratedRecipesComponent {
     this.router.navigate(['/']); // TODO: BACK to INGREDIENT selection
   }
 
-  onRecipeClicked(e: string) {}
-  onFavoriteClicked(e: string) {}
+  onRecipeClicked(e: string) { }
+  onFavoriteClicked(e: string) { }
 
 }

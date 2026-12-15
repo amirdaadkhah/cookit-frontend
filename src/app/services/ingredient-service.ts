@@ -3,6 +3,8 @@ import { BehaviorSubject, combineLatest, map, Observable, shareReplay } from 'rx
 import { SearchMode, SearchOptions, SearchState } from '../ingredients-selector/ingredients-search/ingredients-search.component';
 import { HttpClient } from '@angular/common/http';
 import { Ingredient, IngredientPart } from '../models/ingredient.model';
+import { RecipeIngredient } from '../models/recipe.model';
+import { IngredientChip } from '../generated-recipes/components/recipes-hero/recipes-hero.component';
 
 @Injectable({
   providedIn: 'root',
@@ -58,7 +60,6 @@ export class IngredientService {
             this.ingredientNameMap.set(part.id, part.name);
           }
         }
-
       },
       error: () => {
         this.ingredientsSubject.next([]);
@@ -74,6 +75,15 @@ export class IngredientService {
 
   getIngredientNameById(id: number): string {
     return this.ingredientNameMap.get(Number(id)) ?? '';
+  }
+
+  toIngredientChips(ingredients: RecipeIngredient[] = []): IngredientChip[] {
+    return ingredients.flatMap(({ ingredientId }) =>
+      ingredientId === null ? [] : [{
+        name: this.getIngredientNameById(ingredientId),
+        icon: 'nutrition-outline'
+      }]
+    );
   }
 
   setSearch(query: string, mode?: SearchMode) {

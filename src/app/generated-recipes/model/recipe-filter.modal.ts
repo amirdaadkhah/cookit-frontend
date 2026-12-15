@@ -1,4 +1,5 @@
 export type RecipeFilter =
+    'ready'
   | 'all'
   | 'lowCal'
   | 'quick'

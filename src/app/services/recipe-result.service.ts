@@ -10,9 +10,9 @@ import { calculateAverage, toNumber } from '../utils/recipe.utils';
 })
 export class RecipeResultService {
   private readonly _recipes = signal<RecipeSearchResult[]>([]);
-  readonly recipes = this._recipes.asReadonly();
+  readonly recipes = this._recipes.asReadonly(); // ALL SEARCH and GENERATED RECIPES BY SEARCH ENGINE
   private readonly _payload = signal<SearchForRecipePayload | null>(null);
-  readonly payload = this._payload.asReadonly();
+  readonly payload = this._payload.asReadonly(); // BUILT PAYLOAD FROM SELECTED INGREDIENTS BY USER
   private readonly _activeFilter = signal<RecipeFilter>('all');
   readonly activeFilter = this._activeFilter.asReadonly();
   readonly recipeFilters = computed(() => {
@@ -29,7 +29,7 @@ export class RecipeResultService {
   private readonly _activeSort = signal<RecipeSort>('bestMatch');
   readonly activeSort = this._activeSort.asReadonly();
 
-  readonly filteredRecipes = computed<RecipeSearchResult[]>(() => {
+  readonly filteredRecipes = computed<RecipeSearchResult[]>(() => { // FILTERED RECIPES 
     const recipes = this._recipes();
     const filter = this._activeFilter();
     const sort = this._activeSort();
@@ -39,17 +39,17 @@ export class RecipeResultService {
     return this.sortRecipes(filtered, sort);
   });
 
+  readonly recommendedRecipe =
+    computed<RecipeSearchResult | null>(() => {
+      const recipes = this._recipes();
+      if (recipes.length === 0) { return null; }
 
-  readonly recommendedRecipe = computed<RecipeSearchResult | null>(() => {
-    const recipes = this._recipes();
-    if (recipes.length === 0) { return null; }
-
-    return recipes.reduce((best, current) =>
-      Number(current.score) > Number(best.score)
-        ? current
-        : best
-    );
-  });
+      return recipes.reduce((best, current) =>
+        Number(current.score) > Number(best.score)
+          ? current
+          : best
+      );
+    });
 
   // Automatically calculated statistics
   readonly recipeStats = computed<RecipeStat[]>(() => {
@@ -69,6 +69,7 @@ export class RecipeResultService {
   });
 
   setRecipes(recipes: RecipeSearchResult[]): void {
+    console.log('###--- res data: ', recipes)
     this._recipes.set(recipes);
     this.resetFilters();
   }

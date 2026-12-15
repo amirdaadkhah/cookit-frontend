@@ -6,9 +6,9 @@ import { DifficultyRecipeBadgeComponent } from '@/app/shared/difficulty-recipe-b
 import { RecipeImageService } from '@/app/services/recipe-image.service';
 
 @Component({
-  selector: 'app-recipe-card',
-  templateUrl: './recipe-card.component.html',
-  styleUrls: ['./recipe-card.component.scss'],
+  selector: 'app-alg-recipes-suggestion',
+  templateUrl: './alg-recipes-suggestion.component.html',
+  styleUrls: ['./alg-recipes-suggestion.component.scss'],
   standalone: true,
   imports: [
     CommonModule,
@@ -16,10 +16,10 @@ import { RecipeImageService } from '@/app/services/recipe-image.service';
     DifficultyRecipeBadgeComponent
   ]
 })
-export class RecipeCardComponent implements OnInit {
+export class AlgRecipesSuggestionComponent implements OnInit {
   @Input({ required: true }) recipe!: RecipeSearchResult;
   @Input() selected = false;
-  @Output() recipeSelected = new EventEmitter<RecipeSearchResult>();
+  // @Output() recipeSelected = new EventEmitter<RecipeSearchResult>();
   coverImage?: string;
 
   constructor(
@@ -31,7 +31,7 @@ export class RecipeCardComponent implements OnInit {
   }
 
   selectRecipe(): void {
-    this.recipeSelected.emit(this.recipe);
+    // this.recipeSelected.emit(this.recipe);
   }
 
   getDifficulty(): RecipeDifficulty {

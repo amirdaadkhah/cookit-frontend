@@ -1,0 +1,150 @@
+<div class="recipe-card">
+  <!-- Cover -->
+  <div class="recipe-cover">
+    @if (recipe().imageUrl) {
+    <img [src]="recipe().imageUrl" [alt]="recipe().title" decoding="async" />
+    } @else {
+    <div class="cover-placeholder">
+      <ion-icon name="restaurant-outline"></ion-icon>
+    </div>
+    }
+
+    <div class="cover-overlay"></div>
+    @if (isTopMatch()) {
+    <span class="top-match-badge">
+      <ion-icon name="sparkles-outline"></ion-icon>
+      Top match
+    </span>
+    }
+
+    <!-- Favorite -->
+    <button type="button" class="favorite-button" [class.active]="isFavorite()" [attr.aria-pressed]="isFavorite()"
+      [attr.aria-label]="isFavorite()
+        ? 'Remove from favorites'
+        : 'Add to favorites'" (click)="favoriteClicked.emit(recipe().recipe_id)">
+      <ion-icon [name]="isFavorite() ? 'heart' : 'heart-outline'">
+      </ion-icon>
+    </button>
+
+    <!-- Match -->
+    <div class="match-info">
+      <div class="match-ring" [style.--progress]="matchPercentage() + '%'">
+        <span>{{ matchPercentage() }}<small>%</small></span>
+      </div>
+      <div class="match-text">
+        <h3>{{ isReady() ? 'Ready now' : 'Ingredient match' }}</h3>
+        <span>
+          {{ matchedCount() }} of {{ totalIngredients() }}
+          ingredients in your kitchen
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="recipe-content">
+    <!-- Tags and rating -->
+    <div class="recipe-meta">
+      <div class="tags">
+        @for (tag of recipe().tags; track tag) {
+        <span class="tag">{{ tag }}</span>
+        }
+      </div>
+
+      @if (recipe().rating != null) {
+      <div class="rating">
+        <ion-icon name="star"></ion-icon>
+        <strong>{{ recipe().rating }}</strong>
+        @if (recipe().reviewCount != null) {
+        <span>({{ recipe().reviewCount }})</span>
+        }
+      </div>
+      }
+    </div>
+
+    <!-- Title -->
+    <div class="recipe-heading">
+      <h2>{{ recipe().title }}</h2>
+      @if (recipe().description) {
+      <p>{{ recipe().description }}</p>
+      }
+    </div>
+
+    <!-- Nutrition -->
+    <div class="recipe-stats">
+      @for (stat of stats(); track stat.label) {
+      <div class="stat-card">
+        <div class="stat-label">
+          <ion-icon [name]="stat.icon"></ion-icon>
+          {{ stat.label }}
+        </div>
+        <strong>{{ stat.value }}</strong>
+      </div>
+      }
+    </div>
+
+    <!-- Highlights -->
+    @if (recipe().highlights?.length || isReady()) {
+    <div class="highlights">
+      @for (highlight of recipe().highlights ?? [];
+      track highlight) {
+      <span class="highlight">
+        <ion-icon name="sparkles-outline"></ion-icon>
+        {{ highlight }}
+      </span>
+      }
+
+      @if (isReady()) {
+      <span class="highlight">
+        <ion-icon name="sparkles-outline"></ion-icon>
+        Nothing to buy
+      </span>
+      }
+    </div>
+    }
+
+    <!-- Ingredients -->
+    <div class="ingredients-section">
+      <h4>Ingredients</h4>
+      <div class="ingredient-list">
+        @for (ingredient of matchedIngredients(); track $index) {
+        <span class="ingredient available">
+          <ion-icon name="checkmark-outline"></ion-icon>
+          {{ ingredient.name }}
+        </span>
+        }
+
+        @for (ingredient of missingIngredients(); track $index) {
+        <span class="ingredient missing">
+          <ion-icon name="close-outline"></ion-icon>
+          {{ ingredient.name }}
+        </span>
+        }
+      </div>
+
+      <p class="ingredient-summary">
+        @if (isReady()) {
+        Nothing to buy — everything is already in your kitchen.
+        } @else if (totalIngredients() > 0) {
+        {{ missingCount() }} more
+        {{ missingCount() === 1 ? 'ingredient' : 'ingredients' }}
+        needed.
+        } @else {
+        Ingredient availability is unknown.
+        }
+      </p>
+    </div>
+
+    <!-- Actions -->
+    <div class="recipe-actions">
+      <button type="button" class="action-button primary" (click)="cookClicked.emit(recipe().recipe_id)">
+        <ion-icon name="play"></ion-icon>
+        Cook this tonight
+      </button>
+      <button type="button" class="action-button secondary" (click)="recipeClicked.emit(recipe().recipe_id)">
+        View full recipe
+        <ion-icon name="arrow-forward-outline"></ion-icon>
+      </button>
+    </div>
+  </div>
+</div>
