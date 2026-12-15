@@ -1,37 +1,35 @@
 <div class="hero">
   <div class="hero-content">
-    <div class="hero-copy">
-      <h1>
-        <span>{{ recipesCount }}</span>
-        Recipes from your
-        <span>{{ payload.ingredientIds.length }}</span>
-        ingredients.
-      </h1>
+    <h1>
+      <span>{{ recipesCount }}</span>
+      Recipes from your
+      <span>{{ payload.ingredientIds.length }}</span>
+      ingredients.
+    </h1>
 
-      <p>
-        Ranked by what you already have, and how good it is for you. <strong>Tap any recipe</strong> for the full
-        method.
-      </p>
+    <p>
+      Ranked by what you already have, and how good it is for you. <strong>Tap any recipe</strong> for the full
+      method.
+    </p>
 
-      <!-- Ingredients Summary -->
-      <div class="ingredients-list">
-        <span class="fridge-span"><ion-icon class="fridge-icon" name="bag-outline"></ion-icon> Your fridge</span>
-        @for (ingredient of ingredients; track ingredient.name) {
-        <button class="ingredient-chip" [class.selected]="selectedIngredients.includes(ingredient.name)"
-          (click)="toggleIngredient(ingredient.name)">
-          <ion-icon [name]="ingredient.icon"></ion-icon>
-          <span>{{ ingredient.name }}</span>
-          @if (selectedIngredients.includes(ingredient.name)) {
-          <ion-icon class="check-icon" name="checkmark-circle">
-          </ion-icon>
-          }
-        </button>
+    <!-- Ingredients Summary -->
+    <div class="ingredients-list">
+      <span class="fridge-span"><ion-icon class="fridge-icon" name="bag-outline"></ion-icon> Your fridge</span>
+      @for (ingredient of ingredients; track ingredient.name) {
+      <button class="ingredient-chip" [class.selected]="selectedIngredients.includes(ingredient.name)"
+        (click)="toggleIngredient(ingredient.name)">
+        <ion-icon [name]="ingredient.icon"></ion-icon>
+        <span>{{ ingredient.name }}</span>
+        @if (selectedIngredients.includes(ingredient.name)) {
+        <ion-icon class="check-icon" name="checkmark-circle">
+        </ion-icon>
         }
+      </button>
+      }
 
-        <button class="ingredient-chip add-more-button" (click)="addMoreIngredients()">
-          <ion-icon name="add-outline"></ion-icon>
-          <span>Add ingredient</span>
-        </button>
-      </div>
+      <button class="ingredient-chip add-more-button" (click)="addMoreIngredients()">
+        <ion-icon name="add-outline"></ion-icon>
+        <span>Add ingredient</span>
+      </button>
     </div>
   </div>

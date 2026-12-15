@@ -1,6 +1,5 @@
 @use '../../theme/variables' as *;
 
-
 ion-content {
   --padding-top: #{$header-desktop-height};
   --ion-background-color: #{$BACKGROUND};
@@ -12,85 +11,56 @@ ion-content {
   }
 }
 
-.recipes-page {
-  min-height: 100%;
-  background: $BACKGROUND;
-}
-
-.recipe-selection {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 10px clamp(18px, 4vw, 60px);
-  background: rgb(244, 215, 215, 0.25);
+.more-recipes {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 32px;
+  min-width: 0;
+  padding: 15px calc($HOME-PAGE-SIDE_PADDING/2);
 
   @media (max-width: $MAX-WIDTH-RESPONSIVE) {
-    --padding-top: #{$header-mobile-height};
+    gap: 16px;
+    padding: 15px calc($HOME-PAGE-SIDE_PADDING_MOBILE);
   }
 }
 
-.section-heading {
+.section-header {
   display: flex;
-  align-items: flex-end;
+  align-items: baseline;
   justify-content: space-between;
-  margin-bottom: 28px;
-}
+  gap: 12px;
 
-.eyebrow {
-  display: block;
-  margin-bottom: 6px;
-  font-size: 12px;
-  font-weight: 700;
-  color: #7653ff;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
+  h2 {
+    margin: 0;
+    color: $COLOR-CHAROCOAL;
+    font: 700 clamp(1.5rem, 3vw, 2rem) Georgia, serif;
+    letter-spacing: -0.5px;
+  }
 
-  @media (max-width: $MAX-WIDTH-RESPONSIVE) {
-    text-align: start;
-
-    span {
-      font-weight: bold;
-      font-size: 18px;
-    }
+  span {
+    flex-shrink: 0;
+    color: $CARD-TEXT-SECONDARY;
+    font-size: 0.85rem;
   }
 }
 
-.recipe-count {
-  color: #827d8b;
-  font-size: 14px;
-
-  @media (max-width: $MAX-WIDTH-RESPONSIVE) {
-    display: flex;
-    justify-content: start;
-    font-weight: bold;
-    padding-bottom: 15px;
-  }
-}
-
-.recipe-list {
+.recipes-container {
   display: flex;
-  gap: 20px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  padding-bottom: 10px;
-  scrollbar-width: none;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 24px;
 
-  @media (max-width: $MAX-WIDTH-RESPONSIVE) {
-    gap: 8px;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
+  app-recipe-card {
+    flex: 0 0 calc((100% - 24px) / 2);
+    min-width: 0;
   }
 
-  &::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-.recipe-list app-recipe-card {
-  flex: 0 0 250px;
-
   @media (max-width: $MAX-WIDTH-RESPONSIVE) {
-    flex: 0 0 150px;
+    gap: 16px;
+
+    app-recipe-card {
+      flex-basis: 100%;
+    }
   }
 }

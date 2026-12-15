@@ -1,129 +1,110 @@
 @use '../../../../theme/variables' as *;
 
 .hero {
-  display: flex;
-  flex-direction: row;
-  position: relative;
-  overflow: hidden;
   padding: 50px calc($HOME-PAGE-SIDE_PADDING/2);
-  border-radius: 0 0 48px 48px;
-  background: $BACKGROUND;
 
   .hero-content {
+
+    h1 {
+      margin: 0;
+      font-size: clamp(44px, 6vw, 82px);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      color: $CARD-TEXT-COLOR;
+
+      span {
+        background: $COLOR-TERRACOTTA;
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+      }
+    }
+
+    p {
+      max-width: 460px;
+      margin-top: 26px;
+      font-size: 18px;
+      line-height: 1.6;
+      color: $COLOR-CHAROCOAL;
+    }
+  }
+
+  .ingredients-list {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: clamp(32px, 5vw, 80px);
-    width: 100%;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 10px;
+    background: white;
+    padding: 20px;
+    border: 1px solid $CARD-BORDER;
+    border-radius: 26px;
 
-    .hero-copy {
-      position: relative;
-      z-index: 2;
-      min-width: 50vw;
-      flex: 1 1 50%;
-
-      h1 {
-        margin: 0;
-        font-size: clamp(44px, 6vw, 82px);
-        line-height: 0.98;
-        letter-spacing: -0.04em;
-        color: $CARD-TEXT-COLOR;
-
-        span {
-          background: $COLOR-TERRACOTTA;
-          background-clip: text;
-          -webkit-background-clip: text;
-          color: transparent;
-        }
-      }
-
-      p {
-        max-width: 460px;
-        margin-top: 26px;
-        font-size: 18px;
-        line-height: 1.6;
-        color: $COLOR-CHAROCOAL;
-      }
-    }
-
-    .ingredients-list {
+    .fridge-span {
       display: flex;
-      flex-wrap: wrap;
-      align-content: flex-start;
-      gap: 10px;
-      background: white;
-      padding: 20px;
-      border: 1px solid $CARD-BORDER;
-      border-radius: 26px;
+      color: $CARD-TEXT-SECONDARY;
+      justify-content: flex-start;
+      align-items: center;
 
-      .fridge-span {
-        display: flex;
-        color: $CARD-TEXT-SECONDARY;
-        justify-content: flex-start;
-        align-items: center;
-
-        .fridge-icon {
-          padding: 5px;
-        }
+      .fridge-icon {
+        padding: 5px;
       }
     }
+  }
 
-    .ingredient-chip {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 16px;
-      background: #f5f4ed;
-      border: 1px solid $CARD-BORDER;
-      border-radius: 30px;
-      color: $COLOR-TEXT;
-      font-size: 0.88rem;
-      font-weight: 500;
-      white-space: nowrap;
-      transition:
-        background 0.2s ease,
-        border-color 0.2s ease,
-        transform 0.2s ease,
-        box-shadow 0.2s ease;
+  .ingredient-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 16px;
+    background: #f5f4ed;
+    border: 1px solid $CARD-BORDER;
+    border-radius: 30px;
+    color: $COLOR-TEXT;
+    font-size: 0.88rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+
+    ion-icon {
+      color: $CARD-GREEN;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    &.add-more-button {
+      background: transparent;
+      border: 1px dashed $CARD-BORDER;
+    }
+
+    &:hover {
+      background: #eceee2;
+      border-color: $CARD-BORDER-HOVER;
+      transform: translateY(-2px);
+    }
+
+    &:active {
+      transform: scale(0.96);
+    }
+
+    &.selected {
+      background: $CARD-LIME;
+      border-color: transparent;
+      color: $COLOR-TERRACOTTA;
+      box-shadow: 0 4px 12px rgba(185, 225, 60, 0.25);
 
       ion-icon {
-        color: $CARD-GREEN;
-        font-size: 1.1rem;
-        flex-shrink: 0;
-      }
-
-      &.add-more-button {
-        background: transparent;
-        border: 1px dashed $CARD-BORDER;
-      }
-
-      &:hover {
-        background: #eceee2;
-        border-color: $CARD-BORDER-HOVER;
-        transform: translateY(-2px);
-      }
-
-      &:active {
-        transform: scale(0.96);
-      }
-
-      &.selected {
-        background: $CARD-LIME;
-        border-color: transparent;
         color: $COLOR-TERRACOTTA;
-        box-shadow: 0 4px 12px rgba(185, 225, 60, 0.25);
+      }
 
-        ion-icon {
-          color: $COLOR-TERRACOTTA;
-        }
-
-        .check-icon {
-          font-size: 1.1rem;
-        }
+      .check-icon {
+        font-size: 1.1rem;
       }
     }
-
   }
 }
 
@@ -149,16 +130,12 @@
 @media (max-width: $MAX-WIDTH-RESPONSIVE) {
   .hero {
     padding: 10px calc($HOME-PAGE-SIDE_PADDING_MOBILE);
-    border-radius: 0 0 32px 32px;
+    // border-radius: 0 0 32px 32px;
     flex-direction: column;
-
-    .back-button {
-      display: none;
-    }
 
     .hero-content {
       padding: 5px 0 0 0;
-      gap: 0;
+      // gap: 0;
 
       .hero-copy {
         h1 {
@@ -177,10 +154,6 @@
           margin: 20px 0;
         }
       }
-    }
-
-    .dish-img {
-      display: none;
     }
   }
 }
