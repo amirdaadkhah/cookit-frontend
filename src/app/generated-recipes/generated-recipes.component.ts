@@ -2,7 +2,6 @@ import { CommonModule } from '@angular/common';
 import { Component, computed } from '@angular/core';
 import { Router } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
-import { AlgRecipesSuggestionComponent } from './components/Algorithms Recipes Suggestion/alg-recipes-suggestion.component';
 import { RecipesHeroComponent } from './components/recipes-hero/recipes-hero.component';
 import { RecipeResultService } from '../services/recipe-result.service';
 import { FooterComponent } from '../footer/footer.component';
@@ -19,7 +18,6 @@ import { RecipeCardComponent } from '../recipe-card/recipe-card.component';
   imports: [
     IonicModule,
     CommonModule,
-    AlgRecipesSuggestionComponent,
     RecipesHeroComponent,
     FooterComponent,
     RecipeAvaregeInfoComponent,

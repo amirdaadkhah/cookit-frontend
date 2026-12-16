@@ -14,7 +14,7 @@
     </button>
 
     <!-- Cooking time -->
-    @if (recipe().times?.totalMin != null) {
+    @if (recipe().times.totalMin != null) {
     <span class="time-badge">
       <ion-icon name="time-outline"></ion-icon>
       {{ recipe().times.totalMin }} min
@@ -32,10 +32,10 @@
         {{ recipe().rating }}
       </span>
       }
-      @if (recipe().nutrition?.kcal != null) {
+      @if (recipe().nutrition.kcal != null) {
       <span>{{ recipe().nutrition.kcal }} kcal</span>
       }
-      @if (recipe().nutrition?.protein != null) {
+      @if (recipe().nutrition.protein != null) {
       <span>{{ recipe().nutrition.protein }}g protein</span>
       }
     </div>
