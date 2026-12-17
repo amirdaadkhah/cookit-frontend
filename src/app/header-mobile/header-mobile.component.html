@@ -12,38 +12,33 @@
     </button>
   </ion-buttons>
 
-<!-- Floating mobile navigation -->
+  <!-- Floating mobile navigation -->
   @if (isMenuOpen) {
-    <div class="mobile-menu"
-      id="mobile-navigation"
-      aria-label="Mobile navigation">
+  <div class="mobile-menu" id="mobile-navigation" aria-label="Mobile navigation">
 
-      <div class="menu-items">
-        @for (button of buttons; track button.key) {
-          <button
-            type="button"
-            class="menu-item"
-            (click)="onMobileNavClicked(button.route, button.sectionId)">
-            <span>{{ button.key }}</span>
-            <ion-icon name="arrow-forward-outline"></ion-icon>
-          </button>
-        }
-      </div>
-      <button
-        type="button"
-        class="get-app-button"
-        (click)="onGetAppClicked()">
-        <span>Get the app</span>
+    <div class="menu-items">
+      @for (button of buttons; track button.key) {
+      <button type="button" class="menu-item" (click)="onMobileNavClicked(button.route, button.sectionId)">
+        <span>{{ button.key }}</span>
         <ion-icon name="arrow-forward-outline"></ion-icon>
       </button>
+      }
     </div>
+    <button type="button" class="get-app-button" (click)="onGetAppClicked()">
+      <span>Get the app</span>
+      <ion-icon name="arrow-forward-outline"></ion-icon>
+    </button>
+  </div>
   }
 
   <!-- Center -->
   <img class="logo" [src]="logo" alt="MIXIWA logo" />
 
   <!-- Right -->
-  <button class="button" fill="clear" (click)="login()">
+  <!-- <button class="button" fill="clear" (click)="login()">
     <ion-icon slot="icon-only" name="person"></ion-icon>
+  </button> -->
+  <button class="cta-btn" (click)="beCreator()">
+    Be Creator
   </button>
 </div>

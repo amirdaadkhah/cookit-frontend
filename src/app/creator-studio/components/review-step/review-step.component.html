@@ -1,0 +1,115 @@
+<section class="step-content">
+  <header class="step-heading">
+    <h2>Review your recipe</h2>
+    <p>Check all information before publishing.</p>
+  </header>
+
+  <article class="recipe-preview">
+    @if (recipe().details.imageUrl) {
+    <img class="cover-preview" [src]="recipe().details.imageUrl" [alt]="recipe().details.title" />
+    }
+
+    <div class="section-title">
+      <h2>{{ recipe().details.title }}</h2>
+      <button type="button" class="text-button" (click)="editStep.emit('details')">
+        <ion-icon name="create-outline" />
+        Edit
+      </button>
+    </div>
+    <p>{{ recipe().details.description }}</p>
+    <div class="preview-stats">
+      <span>
+        <ion-icon name="time-outline" />
+        {{ totalTime() }} min
+      </span>
+      <span>
+        <ion-icon name="people-outline" />
+        {{ recipe().details.servings }} servings
+      </span>
+
+      @for (stat of nutritionStats(); track stat.label) {
+      <span [attr.aria-label]="stat.label">
+        <ion-icon [name]="stat.icon" />
+        {{ stat.value }} {{ stat.unit }}
+      </span>
+      }
+    </div>
+
+    <div class="preview-section">
+      <div class="section-title">
+        <h3>Ingredients</h3>
+        <button type="button" class="text-button" (click)="editStep.emit('ingredients')">
+          Edit
+        </button>
+      </div>
+
+      <div class="ingredient-chips">
+        @for (ingredient of recipe().ingredients; track $index)
+        {
+        <span class="ingredient-chip" [class.main-ingredient]="ingredient.isMain">
+          @if (ingredient.qty != null) {
+          {{ ingredient.qty }} {{ ingredient.unit }}
+          }
+
+          {{ ingredient.name }}
+
+          @if (ingredient.optional) {
+          (optional)
+          }
+        </span>
+        }
+      </div>
+    </div>
+
+    <div class="preview-section">
+      <div class="section-title">
+        <h3>Instructions</h3>
+        <button type="button" class="text-button" (click)="editStep.emit('instructions')">
+          Edit
+        </button>
+      </div>
+
+      <ol class="preview-instructions">
+        @for (
+        instruction of recipe().instructions;
+        track $index
+        ) {
+        <li>{{ instruction }}</li>
+        }
+      </ol>
+    </div>
+
+    <div class="preview-section">
+      <div class="section-title">
+        <h3>Nutrition</h3>
+        <button type="button" class="text-button" (click)="editStep.emit('nutrition')">
+          Edit
+        </button>
+      </div>
+
+      @for (stat of nutritionStats(); track stat.label) {
+      <div class="section-title">
+        <span>{{ stat.label }}</span>
+        <span>{{ stat.value }} {{ stat.unit }}</span>
+      </div>
+      } @empty {
+      <p>No nutritional information provided.</p>
+      }
+    </div>
+
+    <div class="preview-section">
+      <div class="section-title">
+        <h3>Cooking video</h3>
+        <button type="button" class="text-button" (click)="editStep.emit('video')">
+          Edit
+        </button>
+      </div>
+
+      <a class="video-link" [href]="recipe().video.videoUrl" target="_blank" rel="noopener noreferrer">
+        <ion-icon [name]="platformIcon()" />
+        <span>Watch original video</span>
+        <ion-icon name="open-outline" />
+      </a>
+    </div>
+  </article>
+</section>

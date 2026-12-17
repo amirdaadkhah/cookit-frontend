@@ -7,6 +7,10 @@ $MIN-WIDTH-RESPONSIVE: 769px;
 $MIN-WIDTH-RESPONSIVE-TABLET-SCREEN: 900px;
 $MIN-WIDTH-RESPONSIVE-BIG-SCREEN: 1200px;
 $BACKGROUND: #FCF9F4;
+$RADIUS-SM: 8px;
+$RADIUS-MD: 12px;
+$RADIUS-LG: 16px;
+$RADIUS-XL: 24px;
 
 // COLOR PALETTE
 $COLOR-CREAM: #FCF9F4;
@@ -18,6 +22,12 @@ $COLOR-BEIGE: #F3E6D7;
 $COLOR-TEXT: rgb(81, 86, 97);
 $COLOR-SUBTITLE-TEXT: rgb(81, 86, 97);
 $COLOR-GREEN: rgb(45, 114, 77);
+$COLOR-LIGHT-GREEN: #edf5cf;
+$COLOR-MUTED: #65736a;
+$COLOR-BORDER: #dddfd5;
+$COLOR-WHITE: #ffffff;
+$COLOR-SOFT-GREEN: #edf1e4;
+$COLOR-INACTIVE: #e7e9df;
 
 // Home Page
 $HOME-PAGE-SIDE_PADDING: 10vw;
@@ -54,7 +64,6 @@ $ING-SELECTOR-COUNTER-COLOR: #198754;
 $ING-TIP-BACKGROUND-COLOR: #fbd606;
 
 // header buttons - slider 
-// $header-background: rgba(100, 140, 160, 0.3); //rgba(197, 195, 195, 0.691);
 $header-background: rgba(245, 244, 239); //rgba(197, 195, 195, 0.691);
 
 $header-desktop-height: 80px;

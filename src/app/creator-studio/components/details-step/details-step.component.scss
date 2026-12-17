@@ -1,0 +1,164 @@
+@use '../../../../theme/variables' as *;
+
+:host {
+  display: block;
+  color: $COLOR-GREEN;
+}
+
+.step-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.step-heading {
+  h2 {
+    margin: 0 0 8px;
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+    color: $COLOR-MUTED;
+    line-height: 1.5;
+  }
+}
+
+.details-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.details-fields,
+.cover-section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.details-fields {
+  flex: 2;
+  min-width: 0;
+}
+
+.cover-section {
+  flex: 1;
+  min-width: 160px;
+}
+
+.cover-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 180px;
+  padding: 16px;
+  border: 1px dashed $COLOR-OLIVE-GREEN;
+  border-radius: $RADIUS-LG;
+  background: $COLOR-SOFT-GREEN;
+  color: $COLOR-MUTED;
+
+  ion-icon {
+    font-size: 40px;
+  }
+}
+
+.cover-preview {
+  display: block;
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: $RADIUS-LG;
+}
+
+.fields-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+
+  input,
+  textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 46px;
+    padding: 12px;
+    border: 1px solid $COLOR-BORDER;
+    border-radius: $RADIUS-MD;
+    background: white;
+    color: $COLOR-GREEN;
+    font: inherit;
+
+    &:focus {
+      outline: none;
+      border-color: $COLOR-OLIVE-GREEN;
+    }
+
+    &.ng-invalid.ng-touched {
+      border-color: $COLOR-TERRACOTTA;
+    }
+  }
+
+  textarea {
+    resize: vertical;
+  }
+}
+
+.character-count {
+  text-align: right;
+  font-size: 12px;
+  font-weight: 400;
+  color: $COLOR-MUTED;
+}
+
+.info-panel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border-radius: $RADIUS-MD;
+  background: $COLOR-SOFT-GREEN;
+  color: $COLOR-MUTED;
+  font-size: 13px;
+
+  ion-icon {
+    font-size: 22px;
+  }
+}
+
+.error {
+  color: $COLOR-TERRACOTTA;
+  font-size: 12px;
+}
+
+@media (max-width: $MAX-WIDTH-RESPONSIVE) {
+  .step-content {
+    gap: 18px;
+  }
+
+  .details-layout {
+    flex-direction: column;
+  }
+
+  .details-fields,
+  .cover-section {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .fields-row .field {
+    flex-basis: calc(50% - 7px);
+  }
+}

@@ -2,9 +2,8 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, combineLatest, map, Observable, shareReplay } from 'rxjs';
 import { SearchMode, SearchOptions, SearchState } from '../ingredients-selector/ingredients-search/ingredients-search.component';
 import { HttpClient } from '@angular/common/http';
-import { Ingredient, IngredientPart } from '../models/ingredient.model';
+import { Ingredient, IngredientChip, IngredientPart } from '../models/ingredient.model';
 import { RecipeIngredient } from '../models/recipe.model';
-import { IngredientChip } from '../generated-recipes/components/recipes-hero/recipes-hero.component';
 
 @Injectable({
   providedIn: 'root',

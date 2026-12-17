@@ -8,6 +8,7 @@ import { TagsResolver } from './resolver/TagResolver';
 import { GeneratedRecipesComponent } from './generated-recipes/generated-recipes.component';
 import { RecipeComponent } from './recipe/recipe.component';
 import { RecipesComponent } from './recipes/recipes.component';
+import { CreatorStudioComponent } from './creator-studio/creator-studio.component';
 
 const routes: Routes = [
   {
@@ -26,6 +27,7 @@ const routes: Routes = [
   { path: 'your-recipes', component: GeneratedRecipesComponent },
   { path: 'recipe/:id', component: RecipeComponent },
   { path: 'recipes', component: RecipesComponent },
+  { path: 'myDashboard', component: CreatorStudioComponent },
 
 ];
 

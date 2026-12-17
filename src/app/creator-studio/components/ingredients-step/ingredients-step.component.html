@@ -1,0 +1,156 @@
+<section class="step-content">
+  <!-- Heading -->
+  <header class="step-heading">
+    <h2>Add recipe ingredients</h2>
+    <p>
+      Select the ingredients needed to prepare your recipe.
+    </p>
+  </header>
+
+  <!-- Search -->
+  <div class="ingredient-search">
+    <ion-icon name="search-outline" />
+    <input #searchInput type="search" aria-label="Search ingredients" placeholder="Search ingredients..."
+      [value]="searchTerm()" (input)="searchTerm.set(searchInput.value)" />
+
+    @if (searchTerm()) {
+    <button type="button" class="clear-button" aria-label="Clear search" (click)="searchTerm.set('')">
+      <ion-icon name="close-circle-outline" />
+    </button>
+
+    }
+  </div>
+
+  <!-- Search Results -->
+  @if (searchTerm().trim()) {
+  <div class="search-results">
+    @for (ingredient of searchResults(); track ingredient.ingredientId) {
+    <button type="button" class="search-result" [class.selected]="isIngredientSelected(ingredient.ingredientId)"
+      [disabled]="isIngredientSelected(ingredient.ingredientId)" (click)="addIngredient(ingredient)">
+      <span>{{ ingredient.name }}</span>
+      <ion-icon [name]="isIngredientSelected(ingredient.ingredientId)
+              ? 'checkmark-circle-outline'
+              : 'add-circle-outline'" />
+    </button>
+
+    } @empty {
+    <p class="empty-state">
+      No matching ingredients found.
+    </p>
+    }
+  </div>
+  }
+
+  <!-- Selected Ingredients Header -->
+  <div class="section-title">
+    <h3>Selected ingredients</h3>
+    <span class="count">
+      {{ ingredients().length }} ingredients
+    </span>
+  </div>
+
+  <!-- Ingredients List -->
+  <div class="ingredients-list">
+    @for (ingredient of ingredients().controls; track ingredient; let i = $index) {
+    <article class="ingredient-card" [formGroup]="ingredient">
+      <!-- Main Row -->
+      <div class="ingredient-row">
+        <div class="ingredient-identity">
+          <span class="ingredient-icon">
+            <ion-icon name="nutrition-outline" />
+          </span>
+          <strong class="ingredient-name">
+            {{
+            ingredient.controls.name.value ||
+            getIngredientName(
+            ingredient.controls.ingredientId.value
+            )
+            }}
+          </strong>
+        </div>
+
+        <!-- Quantity & Unit -->
+        <div class="quantity-controls">
+          <input type="number" formControlName="qty" aria-label="Quantity" placeholder="Qty" min="0.01" step="any" />
+          <select formControlName="unit" aria-label="Unit">
+            @for (unit of units; track unit) {
+            <option [value]="unit">
+              {{ unit }}
+            </option>
+            }
+          </select>
+        </div>
+
+        <!-- Remove -->
+        <button type="button" class="remove-button" aria-label="Remove ingredient" (click)="removeIngredient(i)">
+          <ion-icon name="trash-outline" />
+        </button>
+      </div>
+
+      <!-- Quantity Validation -->
+      @if (ingredient.controls.qty.touched && ingredient.controls.qty.invalid)
+      {
+      <small class="error">
+        Quantity must be at least 0.01.
+      </small>
+      }
+
+      <!-- Options -->
+      <div class="ingredient-options">
+        <label class="checkbox-label">
+          <input type="checkbox" formControlName="isMain" />
+          <span>Main ingredient</span>
+        </label>
+
+        <label class="checkbox-label">
+          <input type="checkbox" formControlName="optional" />
+          <span>Optional</span>
+        </label>
+
+        <button type="button" class="note-button" [attr.aria-expanded]="
+              expandedIngredient() === ingredient
+            " (click)="toggleNote(ingredient)">
+          <ion-icon name="document-text-outline" />
+          {{
+          expandedIngredient() === ingredient
+          ? 'Hide note'
+          : ingredient.controls.note.value
+          ? 'Edit note'
+          : 'Add note'
+          }}
+        </button>
+      </div>
+
+      <!-- Note -->
+      @if (expandedIngredient() === ingredient) {
+      <label class="note-field">
+        <span>Ingredient note</span>
+        <input type="text" formControlName="note" placeholder="e.g. Finely chopped" />
+      </label>
+
+      } @else if (ingredient.controls.note.value) {
+      <p class="ingredient-note">
+        <ion-icon name="document-text-outline" />
+        {{ ingredient.controls.note.value }}
+      </p>
+      }
+    </article>
+
+    } @empty {
+    <div class="empty-state">
+      <span class="empty-icon">
+        <ion-icon name="nutrition-outline" />
+      </span>
+      <h3>No ingredients added yet</h3>
+      <p>Search for ingredients to get started.</p>
+    </div>
+    }
+  </div>
+
+  <!-- Validation -->
+  @if (ingredients().touched && ingredients().invalid) {
+  <small class="error">
+    Add at least one ingredient and check its values.
+  </small>
+  }
+</section>

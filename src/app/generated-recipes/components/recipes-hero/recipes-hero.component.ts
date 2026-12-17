@@ -1,3 +1,4 @@
+import { IngredientChip } from '@/app/models/ingredient.model';
 import { RecipeIngredient } from '@/app/models/recipe.model';
 import { IngredientService } from '@/app/services/ingredient-service';
 import { SearchForRecipePayload } from '@/app/services/recipe.service';
@@ -5,11 +6,6 @@ import { CommonModule } from '@angular/common';
 import { Component, computed, input, linkedSignal, output } from '@angular/core';
 import { Router } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
-
-export interface IngredientChip {
-  name: string;
-  icon: string;
-}
 
 @Component({
   selector: 'app-recipes-hero',

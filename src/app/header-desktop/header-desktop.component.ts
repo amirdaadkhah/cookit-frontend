@@ -18,7 +18,7 @@ import { ScrollService } from '../services/scroll.service';
 export class HeaderDesktopComponent {
   logo: string = '../../assets/logos/logo_1.png';
   buttons = HEADER_BUTTONS;
-readonly isScrolled = this.scrollService.isScrolled;
+  readonly isScrolled = this.scrollService.isScrolled;
 
   // to manage routing navigation of header buttons
   private readonly isHomePage = isActive('/home', this.router, {
@@ -74,8 +74,7 @@ readonly isScrolled = this.scrollService.isScrolled;
     this.router.navigate(['/login']);
   }
 
-  generateRecipe(): void {
-    console.log('generateRecipe clicked');
-    // route or action here
+  beCreator(): void {
+    this.router.navigate(['/myDashboard']);
   }
 }

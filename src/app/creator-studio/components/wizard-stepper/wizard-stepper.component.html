@@ -1,0 +1,15 @@
+<div class="stepper" aria-label="Recipe creation progress">
+  @for (step of steps(); track step.key; let i = $index) {
+  <button type="button" class="step" [class.active]="i === currentStep()" [class.completed]="i < currentStep()"
+    [disabled]="i > currentStep()" [attr.aria-current]="i === currentStep() ? 'step' : null"
+    (click)="stepClicked.emit(i)">
+    <span class="step-icon">
+      <ion-icon [name]="i < currentStep()
+            ? 'checkmark-outline'
+            : step.icon" />
+    </span>
+
+    <span class="step-label">{{ step.label }}</span>
+  </button>
+  }
+</div>

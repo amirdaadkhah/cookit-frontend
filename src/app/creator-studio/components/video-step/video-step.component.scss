@@ -1,0 +1,153 @@
+@use '../../../../theme/variables' as *;
+
+:host {
+  display: block;
+  color: $COLOR-GREEN;
+}
+
+.step-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.step-heading {
+  h2 {
+    margin: 0 0 8px;
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+    color: $COLOR-MUTED;
+    line-height: 1.5;
+  }
+}
+
+.heading-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 16px;
+  border-radius: $RADIUS-MD;
+  background: $COLOR-LIGHT-GREEN;
+  font-size: 24px;
+}
+
+.platform-list {
+  display: flex;
+  gap: 14px;
+}
+
+.platform-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-width: 0;
+  min-height: 110px;
+  padding: 18px 12px;
+  border: 1px solid $COLOR-BORDER;
+  border-radius: $RADIUS-LG;
+  background: white;
+  color: $COLOR-GREEN;
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+
+  ion-icon {
+    font-size: 32px;
+  }
+
+  span {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  &:hover {
+    border-color: $COLOR-OLIVE-GREEN;
+  }
+
+  &.selected {
+    background: $COLOR-LIGHT-GREEN;
+    border-color: $COLOR-OLIVE-GREEN;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+
+  input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px;
+    border: 1px solid $COLOR-BORDER;
+    border-radius: $RADIUS-MD;
+    background: white;
+    color: $COLOR-GREEN;
+    font: inherit;
+
+    &:focus {
+      outline: none;
+      border-color: $COLOR-OLIVE-GREEN;
+    }
+
+    &.ng-invalid.ng-touched {
+      border-color: $COLOR-TERRACOTTA;
+    }
+  }
+}
+
+.info-panel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border-radius: $RADIUS-MD;
+  background: $COLOR-SOFT-GREEN;
+  color: $COLOR-MUTED;
+  font-size: 13px;
+  line-height: 1.5;
+
+  ion-icon {
+    flex-shrink: 0;
+    font-size: 22px;
+  }
+}
+
+.error {
+  color: $COLOR-TERRACOTTA;
+  font-size: 12px;
+}
+
+@media (max-width: $MAX-WIDTH-RESPONSIVE) {
+  .step-content {
+    gap: 18px;
+  }
+
+  .platform-list {
+    gap: 8px;
+  }
+
+  .platform-card {
+    min-height: 90px;
+    padding: 14px 6px;
+
+    ion-icon {
+      font-size: 26px;
+    }
+
+    span {
+      font-size: 12px;
+    }
+  }
+}

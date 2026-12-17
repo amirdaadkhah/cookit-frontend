@@ -1,0 +1,82 @@
+<section class="step-content" [formGroup]="group()">
+  <header class="step-heading">
+    <h2>Tell us about your recipe</h2>
+    <p>Add some basic information about your dish.</p>
+  </header>
+
+  <div class="details-layout">
+    <div class="cover-section">
+      @if (group().controls.imageUrl.value; as imageUrl) {
+      <img class="cover-preview" [src]="imageUrl" alt="Recipe cover preview" />
+
+      } @else {
+      <div class="cover-placeholder">
+        <ion-icon name="image-outline" />
+        <span>Recipe cover</span>
+      </div>
+      }
+
+      <label class="field">
+        <span>Image URL</span>
+        <input type="url" formControlName="imageUrl" placeholder="https://..." />
+      </label>
+    </div>
+
+    <div class="details-fields">
+      <label class="field">
+        <span>Recipe title *</span>
+        <input formControlName="title" placeholder="e.g. Lemon Chicken Bowl" maxlength="100" />
+
+        @if (group().controls.title.touched && group().controls.title.invalid) {
+        <small class="error">
+          Please enter a recipe title.
+        </small>
+        }
+      </label>
+
+      <label class="field">
+        <span>Description *</span>
+        <textarea formControlName="description" placeholder="Describe your recipe..." maxlength="500"
+          rows="5"></textarea>
+        <small class="character-count">
+          {{ group().controls.description.value.length }}/500
+        </small>
+
+        @if (
+        group().controls.description.touched &&
+        group().controls.description.invalid
+        ) {
+        <small class="error">
+          Please enter a description.
+        </small>
+        }
+      </label>
+    </div>
+  </div>
+
+  <div class="fields-row">
+    <label class="field">
+      <span>Preparation (min)</span>
+      <input type="number" formControlName="prepMin" min="0" />
+    </label>
+
+    <label class="field">
+      <span>Cooking (min)</span>
+      <input type="number" formControlName="cookMin" min="0" />
+    </label>
+
+    <label class="field">
+      <span>Servings</span>
+      <input type="number" formControlName="servings" min="1" />
+    </label>
+  </div>
+
+  <div class="info-panel">
+    <ion-icon name="time-outline" />
+    Total time:
+    {{
+    (group().controls.prepMin.value) +
+    (group().controls.cookMin.value)
+    }} minutes
+  </div>
+</section>

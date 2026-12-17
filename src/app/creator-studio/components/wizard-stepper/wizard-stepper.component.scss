@@ -1,0 +1,94 @@
+@use '../../../../theme/variables' as *;
+
+:host {
+  display: block;
+}
+
+.stepper {
+  display: flex;
+  width: 100%;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: $COLOR-MUTED;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: default;
+  }
+
+  &:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 21px;
+    left: calc(50% + 24px);
+    width: calc(100% - 48px);
+    height: 2px;
+    background: $COLOR-BORDER;
+  }
+
+  &.completed::after {
+    background: $COLOR-OLIVE-GREEN;
+  }
+}
+
+.step-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: $COLOR-INACTIVE;
+  font-size: 21px;
+}
+
+.step-label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.completed .step-icon {
+  background: $COLOR-GREEN;
+  color: white;
+}
+
+.active {
+  color: $COLOR-GREEN;
+
+  .step-icon {
+    background: $CARD-LIME;
+  }
+
+  .step-label {
+    font-weight: 700;
+  }
+}
+
+@media (max-width: $MAX-WIDTH-RESPONSIVE) {
+  .step-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+
+  .step-label {
+    font-size: 10px;
+  }
+
+  .step:not(:last-child)::after {
+    top: 15px;
+    left: calc(50% + 18px);
+    width: calc(100% - 36px);
+  }
+}

@@ -1,0 +1,88 @@
+<ion-content>
+  <main class="creator-layout">
+    <header class="studio-header">
+      <div class="studio-title">
+        <span class="studio-icon">
+          <ion-icon name="restaurant-outline" />
+        </span>
+        <div>
+          <h1>Creator Studio</h1>
+          <p>Share your passion for cooking.</p>
+        </div>
+      </div>
+
+      <button type="button" class="draft-button" (click)="saveDraft()">
+        <ion-icon name="save-outline" />
+        Save draft
+      </button>
+    </header>
+
+    <section class="wizard-card">
+      <header class="wizard-header">
+        <div class="wizard-title">
+          <h2>Add a new recipe</h2>
+          <span>
+            Step {{ controller.currentStep() + 1 }}
+            of {{ controller.totalSteps() }}
+          </span>
+        </div>
+
+        <app-wizard-stepper [steps]="controller.steps" [currentStep]="controller.currentStep()"
+          (stepClicked)="controller.goToStep($event)" />
+        <ion-progress-bar [value]="controller.progress() / 100" />
+      </header>
+
+      <div class="wizard-body">
+        @switch (controller.activeStep().key) {
+        @case ('video') {
+        <app-video-step [group]="controller.form.controls.video" />
+        }
+
+        @case ('details') {
+        <app-details-step [group]="controller.form.controls.details" />
+        }
+
+        @case ('ingredients') {
+        <app-ingredients-step [ingredients]="controller.form.controls.ingredients"
+          [availableIngredients]="availableIngredients()" />
+        }
+
+        @case ('instructions') {
+        <app-instructions-step [instructions]="controller.form.controls.instructions" />
+        }
+
+        @case ('nutrition') {
+        <app-nutrition-step [group]="controller.form.controls.nutrition" />
+        }
+
+        @case ('review') {
+        <app-review-step [recipe]="controller.recipe()" (editStep)="editStep($event)" />
+        }
+        }
+      </div>
+
+      <footer class="wizard-footer">
+        @if (!controller.isFirstStep()) {
+        <button type="button" class="btn-back" (click)="controller.back()">
+          <ion-icon name="arrow-back-outline" />
+          Back
+        </button>
+        }
+
+        @if (!controller.isLastStep()) {
+        <button type="button" class="btn-primary" (click)="controller.next()">
+          Continue
+          <ion-icon name="arrow-forward-outline" />
+        </button>
+
+        } @else {
+        <button type="button" class="btn-primary" [disabled]="!controller.isFormValid()" (click)="publish()">
+          Publish recipe
+          <ion-icon name="cloud-upload-outline" />
+        </button>
+        }
+      </footer>
+    </section>
+  </main>
+  <app-footer></app-footer>
+</ion-content>

@@ -63,7 +63,7 @@ export class HeaderMobileComponent {
     await this.router.navigate(['/login']);
   }
 
-  login() {
-    this.router.navigate(['/login']);
+  beCreator() {
+    this.router.navigate(['/myDashboard']);
   }
 }

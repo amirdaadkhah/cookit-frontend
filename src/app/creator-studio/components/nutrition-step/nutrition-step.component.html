@@ -1,0 +1,38 @@
+<section class="step-content" [formGroup]="group()">
+  <header class="step-heading">
+    <h2>Nutritional information</h2>
+    <p>Enter nutritional values per serving (optional).</p>
+  </header>
+
+  <div class="nutrition-grid">
+    @for (field of fields; track field.key) {
+    <label class="nutrition-card">
+      <span class="nutrition-label">
+        <span class="nutrition-icon">
+          <ion-icon [name]="field.icon" />
+        </span>
+        {{ field.label }}
+      </span>
+
+      <span class="nutrition-input">
+        <input type="number" [formControlName]="field.key" min="0" step="any" placeholder="—" />
+        <span>{{ field.unit }}</span>
+      </span>
+
+      @if (group().controls[field.key].touched && group().controls[field.key].invalid)
+      {
+      <small class="error">
+        Enter a non-negative value.
+      </small>
+      }
+    </label>
+    }
+  </div>
+
+  <div class="info-panel">
+    <ion-icon name="information-circle-outline" />
+    <span>
+      You can leave unknown nutritional values empty.
+    </span>
+  </div>
+</section>

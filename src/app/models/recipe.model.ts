@@ -75,3 +75,15 @@ export interface RecipeResponse {
   limit: number;
   totalPages: number;
 }
+
+export const INGREDIENT_UNITS = [
+  'pcs',
+  'g',
+  'kg',
+  'ml',
+  'l',
+  'tsp',
+  'tbsp',
+  'cup',
+  'pinch'
+] as const;

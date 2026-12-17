@@ -1,0 +1,51 @@
+<section class="step-content" [formGroup]="group()">
+  <header class="step-heading">
+    <span class="heading-icon">
+      <ion-icon name="videocam-outline" />
+    </span>
+    <h2>Share your cooking video</h2>
+    <p>Give your existing content a new audience.</p>
+  </header>
+
+  <div class="platform-list">
+    @for (platform of platforms; track platform.key) {
+    <button type="button" class="platform-card" [class.selected]="
+          group().controls.platform.value === platform.key
+        " [attr.aria-pressed]="
+          group().controls.platform.value === platform.key
+        " (click)="selectPlatform(platform.key)">
+      <ion-icon [name]="platform.icon" [style.color]="platform.color" />
+      <span>{{ platform.label }}</span>
+    </button>
+    }
+  </div>
+
+  @if (
+  group().controls.platform.touched &&
+  group().controls.platform.invalid
+  ) {
+  <small class="error">
+    Please select a social media platform.
+  </small>
+  }
+
+  <label class="field">
+    <span>Video URL *</span>
+    <input type="url" formControlName="videoUrl" placeholder="Paste your video link..." />
+
+    @if (group().controls.videoUrl.touched && group().controls.videoUrl.invalid) 
+    {
+    <small class="error">
+      Please enter a valid HTTPS video URL.
+    </small>
+    }
+
+  </label>
+
+  <div class="info-panel">
+    <ion-icon name="information-circle-outline" />
+    <span>
+      Your original video stays on your social media account.
+    </span>
+  </div>
+</section>

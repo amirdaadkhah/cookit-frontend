@@ -49,8 +49,7 @@ $transition: 0.2s ease;
 
     &.active {
       background: rgba(255, 255, 255, 0.15);
-    border: 1px solid $CARD-BORDER;
-
+      border: 1px solid $CARD-BORDER;
     }
   }
 
@@ -151,6 +150,23 @@ $transition: 0.2s ease;
         transform: translateX(4px);
       }
     }
+  }
+
+  /* CTA BUTTON */
+  .cta-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    height: $header-button-size;
+    margin: 8px 0;
+    background: #{$COLOR-LIGHT-GREEN};
+    color: $HEADER-BUTTON-COLOR;
+    border-radius: 24px;
+    padding: 6px 8px;
+    font-weight: bold;
+    font-size: 12px;
+    border: 1px solid $COLOR-OLIVE-GREEN;
   }
 }
 

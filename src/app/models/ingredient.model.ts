@@ -12,3 +12,13 @@ export interface IngredientPart {
   name: string;
   image: string;
 }
+
+export interface IngredientChip {
+  name: string;
+  icon: string;
+}
+
+export interface IngredientOption {
+  ingredientId: number;
+  name: string;
+}

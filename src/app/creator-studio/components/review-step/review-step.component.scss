@@ -1,0 +1,177 @@
+@use '../../../../theme/variables' as *;
+
+:host {
+  display: block;
+  color: $COLOR-GREEN;
+}
+
+.step-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.step-heading {
+  h2 {
+    margin: 0 0 8px;
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+    color: $COLOR-MUTED;
+    line-height: 1.5;
+  }
+}
+
+.recipe-preview {
+  padding: 24px;
+  border: 1px solid $COLOR-BORDER;
+  border-radius: $RADIUS-XL;
+  background: white;
+
+  p {
+    color: $COLOR-MUTED;
+    line-height: 1.6;
+  }
+}
+
+.cover-preview {
+  display: block;
+  width: 100%;
+  max-height: 280px;
+  margin-bottom: 20px;
+  object-fit: cover;
+  border-radius: $RADIUS-LG;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  h2,
+  h3 {
+    margin: 0;
+  }
+}
+
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  color: $COLOR-OLIVE-GREEN;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.preview-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 18px 0;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+  }
+
+  ion-icon {
+    font-size: 18px;
+  }
+}
+
+.preview-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid $COLOR-BORDER;
+
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+  }
+}
+
+.ingredient-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ingredient-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 30px;
+  background: $COLOR-LIGHT-GREEN;
+  font-size: 12px;
+}
+
+.main-ingredient {
+  background: $CARD-LIME;
+}
+
+.preview-instructions {
+  margin: 0;
+  padding-left: 20px;
+
+  li {
+    padding: 6px 0;
+    line-height: 1.5;
+  }
+}
+
+.video-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: $RADIUS-MD;
+  background: $COLOR-SOFT-GREEN;
+  color: $COLOR-GREEN;
+  text-decoration: none;
+
+  span {
+    flex: 1;
+    min-width: 0;
+  }
+
+  ion-icon {
+    flex-shrink: 0;
+    font-size: 22px;
+  }
+
+  &:hover {
+    background: $COLOR-LIGHT-GREEN;
+  }
+}
+
+@media (max-width: $MAX-WIDTH-RESPONSIVE) {
+  .step-content {
+    gap: 18px;
+  }
+
+  .recipe-preview {
+    padding: 14px;
+  }
+
+  .preview-stats {
+    gap: 10px;
+  }
+
+  .preview-section {
+    gap: 12px;
+  }
+}
