@@ -1,4 +1,4 @@
-import { Component, OnInit, output, Signal } from '@angular/core';
+import { Component, OnInit, output, signal, Signal } from '@angular/core';
 import { IonicModule } from '@ionic/angular';
 import { RecipeWizardController } from './recipe-wizard.controller';
 import { WizardStepperComponent } from './components/wizard-stepper/wizard-stepper.component';
@@ -39,7 +39,10 @@ export class CreatorStudioComponent implements OnInit {
   readonly publishRequested = output<ReturnType<RecipeWizardController['getPayload']>>();
   readonly draftRequested = output<ReturnType<RecipeWizardController['getPayload']>>();
   readonly availableIngredients: Signal<IngredientOption[]>;
-
+  readonly isPublishing = signal(false);
+  readonly publishError = signal<string | null>(null);
+  readonly publishSuccess = signal(false);
+  
   constructor(
     public readonly controller: RecipeWizardController,
     private readonly ingredientService: IngredientService

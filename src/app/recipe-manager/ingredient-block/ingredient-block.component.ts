@@ -1,5 +1,6 @@
 import { RecipeIngredientForm } from '@/app/forms/recipe.form';
 import { Ingredient, IngredientPart } from '@/app/models/ingredient.model';
+import { INGREDIENT_UNITS } from '@/app/models/recipe.model';
 import { IngredientPickerService } from '@/app/services/ingredient-picker.service';
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
@@ -20,18 +21,7 @@ import { IonicModule } from '@ionic/angular';
 export class IngredientBlockComponent {
   @Input({ required: true }) ingredientsArray!: FormArray<RecipeIngredientForm>;
   @Output() addIngredientEvent = new EventEmitter<{ id?: number; name?: string }>();
-
-  readonly unitOptions: string[] = [
-    'pcs',
-    'g',
-    'kg',
-    'ml',
-    'l',
-    'tsp',
-    'tbsp',
-    'cup',
-    'pinch',
-  ];
+  readonly unitOptions = INGREDIENT_UNITS;
 
   ingredientsResults$ = this.ingredientPickerService.results$;
   activeInput: {

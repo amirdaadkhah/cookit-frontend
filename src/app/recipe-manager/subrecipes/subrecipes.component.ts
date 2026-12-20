@@ -1,5 +1,5 @@
 import { SubRecipeForm } from '@/app/forms/recipe.form';
-import { SubRecipe } from '@/app/models/recipe.model';
+import { INGREDIENT_UNITS, SubRecipe } from '@/app/models/recipe.model';
 import { RecipeService } from '@/app/services/recipe.service';
 import { ToastService } from '@/app/services/toast.service';
 import { CommonModule } from '@angular/common';
@@ -24,17 +24,7 @@ export class SubrecipesComponent {
   isChecked: boolean = false;
   actuellStatus: { exists: boolean; data: any } = { exists: false, data: null };
   isSearching: boolean = false;
-
-  readonly unitOptions: string[] = [
-    'pcs',
-    'g',
-    'kg',
-    'ml',
-    'l',
-    'tsp',
-    'tbsp',
-    'cup',
-  ];
+  readonly unitOptions = INGREDIENT_UNITS;
 
   constructor(
     private recipeService: RecipeService,
